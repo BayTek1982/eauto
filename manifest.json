@@ -1,0 +1,29 @@
+{
+ "name": "Bayazit Elektroauto-Schule",
+ "short_name": "E-Auto-Schule",
+ "description": "Lern-App zum Elektroauto: Akku, E-Motor, Laden, Reichweite und Kosten.",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#070b12",
+ "theme_color": "#070b12",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayazit Elektroauto-Schule</title>
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="Lern-App zum Elektroauto: Akku, E-Motor, Laden, Reichweite, Kosten und Zukunft – mit kleinen Erklärvideos und Quiz.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="E-Auto-Schule">
+<style>
+:root,[data-theme="dark"]{
+ --bg:#070b12;--panel:#0e1522;--panel2:#141d2e;--line:#1f2b40;--tx:#e6edf7;--mut:#8a99b3;
+ --gold:#f5b301;--cyan:#22d3ee;--green:#22c55e;--violet:#a78bfa;--red:#f43f5e;--blue:#3b82f6;--pink:#f472b6;--orange:#fb923c;
+ --road:#2c3a52;--blk:#1a2436;--scene:#0a101b;--body:#1c2a40;--glass:#0b3b4f;--white:#ffffff;--ink:#0a0f18;--tire:#05080d;
+ --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-theme="light"]{
+ --bg:#eef2f7;--panel:#ffffff;--panel2:#f2f5fa;--line:#d6deea;--tx:#0f172a;--mut:#56657f;
+ --gold:#b7860b;--cyan:#0e8fae;--green:#15803d;--violet:#7c3aed;--red:#e11d48;--blue:#2563eb;--pink:#db2777;--orange:#ea580c;
+ --road:#b6c1d1;--blk:#dfe6ef;--scene:#f8fafc;--body:#dbe4f0;--glass:#b9e3f2;--white:#ffffff;--ink:#0a0f18;--tire:#1e293b;
+ --shadow:0 8px 24px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--bg)}html,body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.mono{font-family:ui-monospace,"JetBrains Mono","SF Mono",Consolas,monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+#app{display:flex;min-height:100vh}
+#side{display:none}
+main{flex:1;min-width:0;max-width:980px;margin:0 auto;padding:0 14px 40px}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 0 10px;background:linear-gradient(var(--bg) 75%,transparent)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1;cursor:pointer}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--green));color:#fff;font-weight:800;font-size:17px;flex:none}
+.brand b{display:block;font-size:13px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--mut);font-size:11px;white-space:nowrap}
+.brand>div:last-child{min-width:0}
+.theme{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}
+.theme button{border:0;background:none;padding:5px 8px;border-radius:9px;font-size:12px;color:var(--mut);white-space:nowrap}
+.theme button.on{background:var(--panel2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
+.theme button span{display:none}
+@media(min-width:520px){.theme button span{display:inline}}
+@media(max-width:420px){.brand b{font-size:11.5px;letter-spacing:.02em}}
+.hero{padding:6px 2px 14px}
+.hero h1{font-size:24px;line-height:1.15;margin:4px 0 6px;letter-spacing:.02em}
+.hero p{margin:0;color:var(--mut);font-size:14px}
+.kicker{font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:700}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:6px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:16px;min-height:170px;text-align:left;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s}
+.tile:active{transform:scale(.98)}
+.tile.big{grid-column:span 2;min-height:180px}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 60%);pointer-events:none}
+.tile .ico{font-size:34px;line-height:1;margin-bottom:10px}
+.tile .tag{font-size:10px;letter-spacing:.14em;color:var(--ac);font-weight:700}
+.tile h3{margin:3px 0 4px;font-size:17px;line-height:1.2}
+.tile p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.4;flex:1}
+.tile .bar{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11px;color:var(--mut)}
+.tile .bar span.t{flex:1;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.tile .bar span.t i{display:block;height:100%;background:var(--ac)}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);color:var(--mut);font-size:12.5px}
+.note b{color:var(--gold)}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:7px 12px;font-size:13px;margin:4px 0 12px}
+.ahead{border-radius:20px;padding:16px;border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden;margin-bottom:14px}
+.ahead::before{content:"";position:absolute;inset:0;background:radial-gradient(100% 120% at 100% 0%,color-mix(in srgb,var(--ac) 25%,transparent),transparent 60%)}
+.ahead *{position:relative}
+.ahead .ico{font-size:36px}
+.ahead h2{margin:6px 0 4px;font-size:21px}
+.ahead p{margin:0;color:var(--mut);font-size:13.5px}
+.list{display:grid;gap:10px}
+@media(min-width:700px){.list{grid-template-columns:1fr 1fr}}
+.lcard{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:12px 14px}
+.lcard .n{font-size:10px;letter-spacing:.14em;color:var(--ac);font-weight:700}
+.lcard h4{margin:2px 0 2px;font-size:15px}
+.lcard p{margin:0;color:var(--mut);font-size:12px}
+.lcard .chk{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.lcard.seen .chk{background:var(--ac);border-color:var(--ac);color:#fff}
+.player{border:1px solid var(--line);background:var(--panel);border-radius:20px;overflow:hidden}
+.stage{position:relative;background:var(--scene);aspect-ratio:360/220}
+.stage svg{display:block;width:100%;height:100%}
+.ctrl{padding:10px 12px 12px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:8px}
+.pbtn{border:1px solid var(--line);background:var(--panel2);border-radius:10px;min-width:38px;height:34px;padding:0 10px;font-size:13px}
+.pbtn.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+input[type=range]{flex:1;accent-color:var(--ac);min-width:60px}
+.speeds{display:flex;gap:4px}
+.speeds .pbtn{min-width:0;padding:0 8px;font-size:12px}
+.speeds .pbtn.on{background:color-mix(in srgb,var(--ac) 25%,var(--panel2));border-color:var(--ac)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.steps button{width:34px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:12px}
+.steps button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.steps button.done{border-color:var(--ac)}
+.stxt{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);min-height:76px}
+.stxt .k{font-size:10.5px;letter-spacing:.14em;color:var(--ac);font-weight:700}
+.stxt p{margin:4px 0 0;font-size:14.5px}
+.info{display:grid;gap:10px;margin-top:14px}
+@media(min-width:700px){.info{grid-template-columns:1fr 1fr}}
+.ibox{border-radius:16px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 9%,var(--panel))}
+.ibox b{display:block;font-size:11px;letter-spacing:.12em;color:var(--c);margin-bottom:4px}
+.ibox p{margin:0;font-size:13.5px}
+.nav2{display:flex;gap:10px;margin-top:16px}
+.nav2 button{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px;font-size:13px;text-align:left}
+.nav2 button small{display:block;color:var(--mut);font-size:11px}
+.nav2 button.r{text-align:right}
+.nav2 button:disabled{opacity:.35}
+.lh{margin:0 0 10px}
+.lh .n{font-size:11px;letter-spacing:.14em;color:var(--ac);font-weight:700}
+.lh h2{margin:3px 0 0;font-size:20px;line-height:1.2}
+.qcard{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:16px}
+.qtop{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:8px}
+.qcard h3{margin:4px 0 12px;font-size:17px;line-height:1.35}
+.qimg{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--scene);margin-bottom:12px;aspect-ratio:360/220}
+.qimg svg{display:block;width:100%;height:100%}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:11px 13px;font-size:14px}
+.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--panel2))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,var(--panel2))}
+.fb{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px}
+.fb b.ok{color:var(--green)}.fb b.no{color:var(--red)}
+.qbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.qbtns button{flex:1;min-width:140px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:11px;font-size:13.5px}
+.qbtns button.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.score{font-size:46px;font-weight:800;margin:6px 0}
+.rep{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.rep li button{width:100%;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 12px;font-size:13px}
+footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
+@media(min-width:1000px){
+ #side{display:block;width:290px;flex:none;border-right:1px solid var(--line);background:var(--panel);height:100vh;position:sticky;top:0;overflow:auto;padding:16px 14px}
+ #side input{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--tx);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px;margin:10px 0 12px}
+ #side .sg{font-size:10.5px;letter-spacing:.14em;font-weight:700;margin:14px 4px 6px}
+ #side button.si{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:7px 8px;font-size:13px;color:var(--tx)}
+ #side button.si:hover,#side button.si.on{background:var(--panel2)}
+ #side button.si .d{color:var(--mut);margin-left:auto}
+ main{padding:0 28px 40px}
+ .bento{grid-template-columns:repeat(3,1fr)}
+ .tile.big{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <aside id="side"></aside>
+ <main>
+  <header class="top">
+   <div class="brand" onclick="go('#start')"><div class="logo">⚡</div><div><b class="mono">BAYAZIT ELEKTROAUTO-SCHULE</b><small>E-Autos verstehen</small></div></div>
+   <div class="theme" id="theme">
+    <button data-m="dark" title="Dunkel">☾<span> Dunkel</span></button>
+    <button data-m="light" title="Hell">☀<span> Hell</span></button>
+    <button data-m="auto" title="Automatisch">◐<span> Auto</span></button>
+   </div>
+  </header>
+  <div id="view"></div>
+  <footer>Bayazit Elektroauto-Schule · Lern-App · Stand: November 2026 · Angaben zu Förderung und Steuern ohne Gewähr</footer>
+ </main>
+</div>
+<script>
+"use strict";
+const store={get(k,d){try{const v=localStorage.getItem("eauto_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("eauto_"+k,JSON.stringify(v))}catch(e){}}};
+const mq=window.matchMedia?matchMedia("(prefers-color-scheme: light)"):null;
+function applyTheme(){const m=store.get("theme","dark");const t=m==="auto"?(mq&&mq.matches?"light":"dark"):m;document.documentElement.setAttribute("data-theme",t);
+ document.querySelectorAll("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=t==="light"?"#eef2f7":"#070b12";}
+document.querySelectorAll("#theme button").forEach(b=>b.onclick=()=>{store.set("theme",b.dataset.m);applyTheme()});
+if(mq&&mq.addEventListener)mq.addEventListener("change",applyTheme);
+applyTheme();
+
+/* ---------- Szenen-Bausteine ---------- */
+const D=4.5;
+const R=(s,x,y,w,h,c,o,x2)=>Object.assign({t:"rect",s,x,y,w,h,c,o},x2||{});
+const P=(s,x,y,txt,c,x2)=>Object.assign({t:"pill",s,x,y,txt,c},x2||{});
+const T=(s,x,y,txt,c,size,x2)=>Object.assign({t:"txt",s,x,y,txt,c,size},x2||{});
+const A=(s,x1,y1,x2,y2,c,x3)=>Object.assign({t:"arrow",s,x1,y1,x2,y2,c},x3||{});
+const Ln=(s,x1,y1,x2,y2,c,x3)=>Object.assign({t:"line",s,x1,y1,x2,y2,c},x3||{});
+const C=(s,x,y,r,c,o,x2)=>Object.assign({t:"circ",s,x,y,r,c,o},x2||{});
+const G=(s,pts,c,o,x2)=>Object.assign({t:"poly",s,pts,c,o},x2||{});
+const E=(s,x,y,txt,size,x2)=>Object.assign({t:"emo",s,x,y,txt,size},x2||{});
+const B=(s,x,y,w,h,c,x2)=>Object.assign({t:"bar",s,x,y,w,h,c},x2||{});
+const HB=(s,x,y,w,h,c,x2)=>Object.assign({t:"hbar",s,x,y,w,h,c},x2||{});
+const RING=(s,x,y,r,c,x2)=>Object.assign({t:"ring",s,x,y,r,c},x2||{});
+const PATH=(s,pd,c,x2)=>Object.assign({t:"path",s,pd,c},x2||{});
+const FL=(s,pts,c,x2)=>Object.assign({t:"flow",s,pts,c},x2||{});
+const RAW=(s,svg,x2)=>Object.assign({t:"raw",s,svg},x2||{});
+const SPIN=(s,x,y,r,c,x2)=>Object.assign({t:"spin",s,x,y,r,c},x2||{});
+const BAT=(s,x,y,w,h,lv,c,x2)=>Object.assign({t:"bat",s,x,y,w,h,lv,c},x2||{});
+/* Auto in Seitenansicht: x = linke Kante, y = Boden, k = Maßstab (200 breit bei k=1) */
+function carSvg(x,y,k,c){return `<g transform="translate(${x} ${y}) scale(${k})">
+<path d="M5,-22 L5,-42 Q8,-50 20,-52 L60,-56 L85,-78 Q92,-82 105,-82 L140,-82 Q150,-82 158,-74 L178,-56 L192,-52 Q198,-50 198,-42 L198,-22 Z" style="fill:var(--body);stroke:${c?`var(--${c})`:"var(--mut)"};stroke-width:2"/>
+<path d="M68,-58 L89,-76 L118,-76 L118,-58 Z M124,-58 L124,-76 L141,-76 Q148,-76 152,-70 L162,-58 Z" style="fill:var(--glass)"/>
+<circle cx="45" cy="-16" r="16" style="fill:var(--tire)"/><circle cx="45" cy="-16" r="7" style="fill:var(--mut)"/>
+<circle cx="155" cy="-16" r="16" style="fill:var(--tire)"/><circle cx="155" cy="-16" r="7" style="fill:var(--mut)"/></g>`}
+const CAR=(s,x,y,k,c,x2)=>RAW(s,carSvg(x,y,k,c),x2);
+const MOT=(s,x,y,r,part,sp,x2)=>Object.assign({t:"mot",s,x,y,r,part,sp:sp||0},x2||{});
+function box3d(s,x,y,w,h,dp,c,del){const o={d:del||0};return[
+ G(s,`${x},${y} ${x+w},${y} ${x+w},${y-h} ${x},${y-h}`,c,.85,o),
+ G(s,`${x},${y-h} ${x+dp},${y-h-dp*.6} ${x+w+dp},${y-h-dp*.6} ${x+w},${y-h}`,c,.55,o),
+ G(s,`${x+w},${y} ${x+w+dp},${y-dp*.6} ${x+w+dp},${y-h-dp*.6} ${x+w},${y-h}`,c,.35,o)]}
+function sinP(x0,x1,y,a,n,ph){let d="";for(let x=x0;x<=x1;x+=2){const v=y-a*Math.sin((x-x0)/(x1-x0)*n*2*Math.PI+ph);d+=(d?"L":"M")+x+","+v.toFixed(1)}return d}
+
+/* ---------- Bereiche ---------- */
+const AREAS=[
+ {id:"grund",name:"Grundlagen",icon:"⚡",c:"cyan",desc:"Was ein E-Auto ist, welche Arten es gibt, wie es aufgebaut ist – und was Volt, kW und kWh bedeuten."},
+ {id:"akku",name:"Akku & Batterie",icon:"🔋",c:"green",desc:"Zellen, Module, Lithium-Ionen, Zellchemie, Kühlung und wie lange ein Akku hält."},
+ {id:"antrieb",name:"Motor & Antrieb",icon:"⚙️",c:"violet",desc:"Drehfeld, Motorarten, Wechselrichter, Rekuperation, Drehmoment und Wirkungsgrad."},
+ {id:"laden",name:"Laden",icon:"🔌",c:"gold",desc:"AC und DC, Stecker, Wallbox, Ladekurve, Ladezeit berechnen und bidirektionales Laden."},
+ {id:"alltag",name:"Reichweite & Kosten",icon:"💶",c:"orange",desc:"Verbrauch, Reichweite im Winter, Kosten pro 100 km, WLTP sowie Steuer und Förderung 2026."},
+ {id:"zukunft",name:"Umwelt & Zukunft",icon:"🌍",c:"blue",desc:"CO₂-Bilanz, Recycling, neue Akkus, die BMW Neue Klasse und Sicherheit beim Hochvolt."}
+];
+
+/* ---------- Lektionen ---------- */
+const L=[
+/* ===== GRUNDLAGEN ===== */
+{id:"g1",a:"grund",title:"Was ist ein Elektroauto?",sub:"Strom statt Benzin",
+ steps:["Ein Elektroauto (kurz E-Auto) fährt nur mit Strom. Fachleute sagen BEV – Battery Electric Vehicle, also batterieelektrisches Fahrzeug.",
+ "Statt eines Benzintanks hat es einen großen Akku – meist flach im Boden zwischen den Achsen.",
+ "Statt eines Verbrennungsmotors treibt ein Elektromotor die Räder an. Er ist klein, leise und hat nur wenige bewegliche Teile.",
+ "Es gibt keinen Auspuff: Beim Fahren entstehen vor Ort keine Abgase.",
+ "„Getankt“ wird an der Steckdose, der Wallbox oder der Ladesäule – Strom statt Benzin."],
+ els:[Ln(0,10,178,350,178,"line",{w:2}),CAR(0,80,178,1,"cyan"),P(0,180,24,"BEV · nur Strom","cyan"),
+ R(1,143,138,74,12,"green",1,{r:4}),A(1,180,192,180,154,"green"),P(1,180,204,"Akku im Boden","green"),
+ SPIN(2,235,134,9,"violet"),Ln(2,292,70,242,128,"violet"),P(2,300,60,"E-Motor","violet"),
+ R(3,276,148,18,5,"mut",1,{r:2}),Ln(3,274,138,300,162,"red",{w:3}),Ln(3,300,138,274,162,"red",{w:3}),P(3,300,204,"kein Auspuff","red"),
+ E(4,32,124,"🔌",26),FL(4,[[46,130],[88,136]],"gold",{n:3,dur:1.2}),P(4,64,70,"Strom statt Benzin","gold")],
+ info:{was:"Ein Elektroauto (BEV) wird nur von einem oder mehreren Elektromotoren angetrieben. Die Energie kommt aus einem großen Akku.",
+ so:"Kein Auspuff, kein Tankdeckel für Benzin, dafür eine Ladeklappe. Oft erkennst du E-Autos in Deutschland am „E“ am Ende des Kennzeichens.",
+ bed:"Weniger bewegliche Teile heißt weniger Verschleiß: kein Ölwechsel, kein Zahnriemen, keine Kupplung.",
+ tipp:"Das „E“ im Kennzeichen ist freiwillig. Es kann z. B. Vorteile beim Parken in manchen Städten bringen."}},
+{id:"g2",a:"grund",title:"Die Antriebsarten",sub:"BEV, PHEV, HEV und FCEV",
+ steps:["Es gibt mehrere Arten von „elektrischen“ Autos. Am wichtigsten sind vier Abkürzungen.",
+ "BEV – reines Elektroauto: nur Akku und E-Motor. Laden an der Steckdose, kein Benzin.",
+ "PHEV – Plug-in-Hybrid: Verbrenner plus ein kleinerer Akku zum Aufladen. Meist 50 bis 100 km rein elektrisch.",
+ "HEV – Vollhybrid: Der kleine Akku lädt sich beim Bremsen und über den Motor selbst auf. Ein Ladekabel gibt es nicht.",
+ "FCEV – Brennstoffzellenauto: tankt Wasserstoff und macht daraus an Bord Strom. In Deutschland sehr selten."],
+ els:[T(0,180,114,"BEV · PHEV · HEV · FCEV","tx",17,{b:1,m:1,e:1}),
+ R(1,8,12,168,96,"green",.12,{r:12,st:"green"}),T(1,22,40,"BEV","green",17,{b:1,m:1,an:"start"}),T(1,22,58,"reines E-Auto","mut",9.5,{an:"start"}),E(1,124,38,"🔋",20),E(1,154,38,"🔌",20),T(1,22,92,"Akku + E-Motor","tx",10.5,{b:1,an:"start"}),
+ R(2,184,12,168,96,"blue",.12,{r:12,st:"blue"}),T(2,198,40,"PHEV","blue",17,{b:1,m:1,an:"start"}),T(2,198,58,"Plug-in-Hybrid","mut",9.5,{an:"start"}),E(2,300,38,"⛽",20),E(2,330,38,"🔌",20),T(2,198,92,"50–100 km elektrisch","tx",10.5,{b:1,an:"start"}),
+ R(3,8,116,168,96,"orange",.12,{r:12,st:"orange"}),T(3,22,144,"HEV","orange",17,{b:1,m:1,an:"start"}),T(3,22,162,"Vollhybrid","mut",9.5,{an:"start"}),E(3,124,142,"⛽",20),E(3,154,142,"🔋",20),T(3,22,196,"lädt sich selbst","tx",10.5,{b:1,an:"start"}),
+ R(4,184,116,168,96,"violet",.12,{r:12,st:"violet"}),T(4,198,144,"FCEV","violet",17,{b:1,m:1,an:"start"}),T(4,198,162,"Brennstoffzelle","mut",9.5,{an:"start"}),E(4,300,142,"💧",20),E(4,330,142,"⚡",20),T(4,198,196,"Wasserstoff → Strom","tx",10.5,{b:1,an:"start"})],
+ info:{was:"Die Abkürzungen beschreiben, woher die Energie zum Fahren kommt: nur Akku, Akku plus Benzin oder Wasserstoff.",
+ so:"BEV und PHEV haben eine Ladeklappe, HEV nicht. FCEV haben einen Tankstutzen für Wasserstoff.",
+ bed:"Nur BEV und FCEV fahren immer lokal emissionsfrei. Ein PHEV ist nur sparsam, wenn man ihn auch wirklich regelmäßig lädt.",
+ tipp:"Ein „Mildhybrid“ (MHEV) hat nur einen kleinen 48-Volt-Helfer – er kann nicht rein elektrisch fahren."}},
+{id:"g3",a:"grund",title:"Aufbau eines E-Autos",sub:"Was steckt drin?",
+ steps:["Von außen sieht ein E-Auto aus wie jedes andere Auto. Spannend wird es darunter.",
+ "Im Unterboden liegt der große Hochvolt-Akku. Er ist schwer – das macht den Schwerpunkt tief.",
+ "An der Hinterachse (oft auch vorne) sitzt der E-Motor. Direkt daneben der Wechselrichter, der den Strom für den Motor aufbereitet.",
+ "Über die Ladebuchse fließt Strom in den Akku. Bei Wechselstrom (AC) wandelt ein Bordlader ihn vorher in Gleichstrom um.",
+ "Eine kleine 12-Volt-Batterie versorgt wie beim Verbrenner Licht, Radio und Steuergeräte."],
+ els:[Ln(0,0,170,360,170,"line",{w:2}),CAR(0,40,170,1.4,"cyan"),
+ R(1,132,122,96,14,"green",1,{r:4}),A(1,190,190,190,140,"green"),P(1,190,200,"Hochvolt-Akku","green"),
+ R(2,222,100,20,13,"orange",1,{r:3}),SPIN(2,257,112,9,"violet"),Ln(2,276,36,258,100,"violet"),P(2,280,26,"E-Motor + Inverter","violet"),
+ R(3,62,100,10,8,"gold",1,{r:2}),FL(3,[[67,108],[92,122],[132,129]],"gold",{n:4,dur:1.6}),Ln(3,70,40,67,98,"gold"),P(3,70,30,"Ladebuchse","gold"),
+ R(4,112,108,20,13,"blue",1,{r:2}),A(4,156,40,124,104,"blue"),P(4,160,30,"12-V-Batterie","blue")],
+ info:{was:"Die Hauptbauteile: Hochvolt-Akku, Wechselrichter, E-Motor mit Getriebe, Bordlader, Ladebuchse und 12-Volt-Bordnetz.",
+ so:"Unter der Motorhaube ist oft ein kleiner Kofferraum („Frunk“). Unten sieht man eine flache, große Akkuwanne.",
+ bed:"Der Akku im Boden schafft Platz im Innenraum und macht das Auto kippstabil.",
+ tipp:"Die Gehäuse für E-Antriebe sind oft aus Aluminium-Guss – genau solche Teile prüft man auch im CT auf Poren und Lunker."}},
+{id:"g4",a:"grund",title:"Strom verstehen",sub:"Volt, Ampere, kW und kWh",
+ steps:["Strom kann man sich wie Wasser in einem Rohr vorstellen.",
+ "Spannung (Volt, V) ist wie der Wasserdruck. E-Autos arbeiten mit 400 oder 800 Volt.",
+ "Stromstärke (Ampere, A) ist, wie viel Wasser pro Sekunde fließt.",
+ "Leistung (Kilowatt, kW) = Volt × Ampere. Beispiel: 400 V × 250 A = 100.000 W = 100 kW.",
+ "Energie (Kilowattstunden, kWh) = Leistung × Zeit. 100 kW eine Stunde lang ergeben 100 kWh – so viel passt in einen großen Akku."],
+ els:[R(0,24,40,70,130,"line",.35,{r:8,st:"mut"}),R(0,27,70,64,97,"blue",.55,{r:6}),R(0,94,140,150,16,"line",.6,{r:4}),FL(0,[[96,148],[244,148]],"blue",{n:5,dur:2.4}),SPIN(0,270,148,26,"cyan",{sp:.6}),
+ A(1,59,64,59,160,"red"),P(1,59,24,"Volt = Druck","red"),
+ FL(2,[[96,148],[244,148]],"gold",{n:9,dur:1.2,r:2.5}),P(2,170,124,"Ampere = Menge/s","gold"),
+ T(3,250,46,"kW = V × A","tx",16,{b:1,m:1}),T(3,250,68,"400 V × 250 A = 100 kW","mut",10),
+ BAT(4,24,184,80,24,1,"green"),T(4,230,201,"100 kW × 1 h = 100 kWh","green",11,{b:1,m:1})],
+ info:{was:"Volt = Druck, Ampere = Menge pro Sekunde, Kilowatt = Leistung, Kilowattstunde = gespeicherte Energie.",
+ so:"kW steht bei Motorleistung und Ladeleistung. kWh steht bei der Akkugröße und beim Verbrauch.",
+ bed:"Wer kW und kWh unterscheiden kann, versteht Ladezeiten, Reichweite und Stromkosten.",
+ tipp:"1 kW sind rund 1,36 PS. Ein Motor mit 200 kW hat also etwa 272 PS."}},
+{id:"g5",a:"grund",title:"Kurze Geschichte",sub:"Älter, als viele denken",
+ steps:["1881 fährt in Paris eines der ersten Elektrofahrzeuge: ein Dreirad von Gustave Trouvé.",
+ "1899 knackt das Elektroauto „La Jamais Contente“ als erstes Auto die 100 km/h.",
+ "1900 zeigt Ferdinand Porsche den Lohner-Porsche – mit Elektromotoren direkt in den Radnaben. Um 1900 fuhr in den USA ein großer Teil der Autos elektrisch.",
+ "Dann gewann der Verbrenner: billiges Benzin, große Reichweite und der elektrische Anlasser. E-Autos verschwanden fast 100 Jahre lang.",
+ "Ab 2008 kam die Wende: Tesla Roadster (2008), BMW i3 (2013) und heute die BMW Neue Klasse mit dem iX3 (2025)."],
+ els:[Ln(0,16,120,344,120,"line",{w:3}),
+ C(0,30,120,7,"cyan",1),T(0,30,104,"1881","cyan",11,{b:1,m:1}),T(0,30,142,"Dreirad","mut",9),
+ C(1,80,120,7,"gold",1),T(1,80,104,"1899","gold",11,{b:1,m:1}),T(1,80,142,"100 km/h","mut",9),P(1,80,40,"La Jamais Contente","gold",{e:2}),
+ C(2,128,120,7,"orange",1),T(2,128,104,"1900","orange",11,{b:1,m:1}),T(2,128,142,"Radnabe","mut",9),P(2,128,40,"Lohner-Porsche","orange",{e:3}),
+ R(3,150,110,76,20,"red",.15,{r:6}),E(3,188,156,"⛽",20),P(3,188,40,"fast 100 Jahre Pause","red",{e:4}),
+ C(4,244,120,7,"green",1),T(4,244,104,"2008","green",11,{b:1,m:1}),T(4,244,142,"Roadster","mut",9),
+ C(4,290,120,7,"blue",1,{d:.3}),T(4,290,104,"2013","blue",11,{b:1,m:1,d:.3}),T(4,290,142,"BMW i3","mut",9,{d:.3}),
+ C(4,332,120,7,"cyan",1,{d:.6}),T(4,332,104,"2025","cyan",11,{b:1,m:1,d:.6}),T(4,332,142,"iX3","mut",9,{d:.6}),
+ P(4,288,40,"Die Wende","green")],
+ info:{was:"Elektroautos gibt es seit über 140 Jahren – sie waren sogar vor dem Benziner schnell und beliebt.",
+ so:"Frühe E-Autos waren leise und sauber, hatten aber schwere Bleiakkus mit wenig Reichweite.",
+ bed:"Erst der Lithium-Ionen-Akku (aus Handys und Laptops) machte E-Autos mit großer Reichweite möglich.",
+ tipp:"„La Jamais Contente“ heißt „Die nie Zufriedene“ – das Auto sah aus wie ein Torpedo auf Rädern."}},
+/* ===== AKKU ===== */
+{id:"b1",a:"akku",title:"Zelle, Modul, Pack",sub:"Woraus ein Akku besteht",
+ steps:["Ein Akku besteht aus vielen kleinen Batteriezellen – wie dicke AA-Batterien, nur viel stärker.",
+ "Früher wurden viele Zellen zu einem Modul zusammengefasst.",
+ "Viele Module ergeben zusammen das Batteriepaket („Pack“) im Unterboden.",
+ "Neue Akkus wie in der BMW Neuen Klasse sparen die Module: Die Rundzellen sitzen direkt im Pack („Cell to Pack“).",
+ "Ein großer Akku hat Hunderte bis Tausende Zellen und speichert z. B. 80 bis über 100 kWh."],
+ els:[R(0,30,52,30,70,"green",.9,{r:6}),R(0,38,46,14,8,"mut",1,{r:2}),T(0,45,140,"Zelle","green",11,{b:1}),
+ A(1,66,86,90,86,"mut"),...[0,1,2,3].flatMap(i=>[0,1,2].map(j=>R(1,100+i*16,60+j*20,12,16,"green",.8,{r:3,d:.03*(i+j)}))),T(1,128,140,"Modul","green",11,{b:1}),
+ A(2,170,86,196,86,"mut"),R(2,204,40,140,92,"green",.1,{r:8,st:"green"}),...[0,1,2].flatMap(i=>[0,1].map(j=>R(2,212+i*44,48+j*42,38,34,"green",.5,{r:4,d:.08*(i+j)}))),T(2,274,146,"Pack","green",11,{b:1}),
+ P(3,180,160,"Cell to Pack · ohne Module","cyan"),R(3,30,174,300,40,"cyan",.1,{r:8,st:"cyan"}),...Array.from({length:40},(_,k)=>C(3,42+(k%20)*14.5,186+Math.floor(k/20)*16,6,"cyan",.8,{d:.015*k})),
+ P(4,180,18,"Hunderte bis Tausende Zellen","gold")],
+ info:{was:"Die Zelle ist die kleinste Einheit. Mehrere Zellen bilden ein Modul, mehrere Module das Batteriepaket.",
+ so:"Bei „Cell to Pack“ fehlen die Module: Die Zellen sitzen direkt in der Wanne. Bei BMW ist der Akku sogar Teil der Karosserie.",
+ bed:"Weniger Gehäuse und Verbinder heißt: mehr Platz für Zellen, weniger Gewicht, mehr Reichweite.",
+ tipp:"Die Zellen werden in Reihe und parallel geschaltet: Reihe erhöht die Spannung, parallel die Kapazität."}},
+{id:"b2",a:"akku",title:"So funktioniert ein Lithium-Ionen-Akku",sub:"Ionen auf Wanderschaft",
+ steps:["Eine Zelle hat zwei Seiten: die Anode (meist Graphit) und die Kathode (ein Metalloxid). Dazwischen liegen Elektrolyt und eine hauchdünne Trennschicht, der Separator.",
+ "Beim Laden schiebt der Strom die Lithium-Ionen (Li⁺) durch den Separator zur Anode. Dort werden sie eingelagert.",
+ "Beim Fahren (Entladen) wandern die Ionen zurück zur Kathode.",
+ "Gleichzeitig fließen die Elektronen außen durch das Kabel – und treiben dabei den Motor an.",
+ "Einmal laden und entladen ist ein Ladezyklus. Ein guter Akku schafft viele Hundert bis Tausende davon."],
+ els:[R(0,40,50,280,130,"cyan",.06,{r:10,st:"line"}),R(0,52,58,50,114,"mut",.6,{r:6}),T(0,77,196,"Anode (−)","tx",10,{b:1}),R(0,258,58,50,114,"orange",.5,{r:6}),T(0,283,196,"Kathode (+)","tx",10,{b:1}),
+ Ln(0,180,56,180,174,"mut",{dash:"4 4",w:2}),T(0,180,214,"Separator","mut",9),
+ FL(1,[[250,80],[110,80]],"green",{n:4,dur:2.4,e:2}),FL(1,[[250,115],[110,115]],"green",{n:4,dur:2.4,lag:.6,e:2}),FL(1,[[250,150],[110,150]],"green",{n:4,dur:2.4,lag:1.2,e:2}),P(1,180,30,"Laden: Li⁺ → Anode","green",{e:2}),
+ FL(2,[[110,80],[250,80]],"gold",{n:4,dur:2.4}),FL(2,[[110,115],[250,115]],"gold",{n:4,dur:2.4,lag:.6}),FL(2,[[110,150],[250,150]],"gold",{n:4,dur:2.4,lag:1.2}),P(2,180,30,"Fahren: Li⁺ → Kathode","gold",{e:3}),
+ PATH(3,"M77,58 L77,18 L283,18 L283,58","blue",{w:3}),FL(3,[[77,56],[77,18],[283,18],[283,56]],"blue",{n:8,dur:3,r:2.5}),C(3,180,18,12,"panel",1,{st:"violet"}),SPIN(3,180,18,8,"violet"),T(3,180,44,"Elektronen → Motor","blue",9.5,{b:1}),
+ P(4,180,190,"Ladezyklus ↻","green")],
+ info:{was:"Ein Lithium-Ionen-Akku speichert Energie, indem Lithium-Ionen zwischen zwei Elektroden hin- und herwandern.",
+ so:"Innen: Anode, Separator, Kathode, Elektrolyt. Außen: Plus- und Minuspol, an denen der Strom abgenommen wird.",
+ bed:"Ionen innen, Elektronen außen – nur so entsteht ein Stromkreis, der den Motor antreibt.",
+ tipp:"Das Prinzip ist dasselbe wie im Handy-Akku – nur Tausende Male größer."}},
+{id:"b3",a:"akku",title:"Die Zellformate",sub:"Rund, prismatisch, Pouch",
+ steps:["Batteriezellen gibt es in drei Bauformen.",
+ "Rundzelle: ein Zylinder wie eine große AA-Batterie. Robust und günstig herzustellen. BMW nutzt sie ab der Neuen Klasse – mit 46 mm Durchmesser.",
+ "Prismatische Zelle: ein flacher Quader mit festem Metallgehäuse. Lässt sich platzsparend stapeln.",
+ "Pouch-Zelle: in Folie verpackt, ähnlich wie ein Kaffeebeutel. Leicht, braucht aber Halt von außen.",
+ "Jede Form hat Vor- und Nachteile. Wichtig ist, wie gut Kühlung, Sicherheit und Platz zusammenpassen."],
+ els:[T(0,180,30,"3 Bauformen","tx",15,{b:1,m:1,e:4}),
+ R(1,40,70,40,90,"green",.85,{r:4}),RAW(1,'<ellipse cx="60" cy="70" rx="20" ry="7" style="fill:var(--green)"/><ellipse cx="60" cy="70" rx="20" ry="7" style="fill:#fff;fill-opacity:.25"/>'),R(1,54,58,12,7,"mut",1,{r:2}),T(1,60,182,"Rundzelle","green",11,{b:1}),T(1,60,198,"Ø 46 mm","mut",9),
+ ...box3d(2,152,160,60,90,14,"blue"),T(2,189,182,"Prismatisch","blue",11,{b:1}),T(2,189,198,"festes Gehäuse","mut",9),
+ R(3,272,70,52,90,"violet",.55,{r:10}),R(3,282,60,10,12,"mut",1,{r:2}),R(3,304,60,10,12,"mut",1,{r:2}),T(3,298,182,"Pouch","violet",11,{b:1}),T(3,298,198,"Folie","mut",9),
+ P(4,180,30,"Kühlung · Sicherheit · Platz","gold")],
+ info:{was:"Rundzellen, prismatische Zellen und Pouch-Zellen speichern Energie gleich – sie sind nur unterschiedlich verpackt.",
+ so:"Rund = Zylinder, prismatisch = harter Quader, Pouch = weiches Folienkissen.",
+ bed:"Die Form beeinflusst Kühlung, Kosten, Sicherheit und wie viel Energie in den Unterboden passt.",
+ tipp:"BMW nutzt in der Neuen Klasse Rundzellen in zwei Höhen – so passt der Akku in flache und hohe Modelle."}},
+{id:"b4",a:"akku",title:"Zellchemie: NMC und LFP",sub:"Was in der Kathode steckt",
+ steps:["Nicht nur die Form zählt, sondern auch die Chemie in der Kathode. Zwei Arten sind am häufigsten.",
+ "NMC (Nickel-Mangan-Kobalt): hohe Energiedichte – viel Reichweite auf wenig Platz.",
+ "LFP (Lithium-Eisenphosphat): günstiger, sehr langlebig und ohne Nickel und Kobalt – aber bei gleicher Energie schwerer.",
+ "LFP verträgt es gut, oft auf 100 % geladen zu werden. Bei NMC empfehlen Hersteller im Alltag meist etwa 80 %.",
+ "Im Kommen sind Natrium-Ionen-Akkus: ohne Lithium, günstig und gut bei Kälte, aber mit weniger Energiedichte."],
+ els:[T(0,180,114,"Kathoden-Chemie","tx",15,{b:1,m:1,e:1}),
+ R(1,14,30,160,150,"violet",.1,{r:12,st:"violet"}),T(1,94,56,"NMC","violet",17,{b:1,m:1}),
+ T(1,24,80,"Energiedichte","mut",9,{an:"start"}),HB(1,24,85,130,8,"violet"),T(1,24,110,"günstig","mut",9,{an:"start"}),HB(1,24,115,70,8,"violet",{d:.2}),T(1,24,140,"Lebensdauer","mut",9,{an:"start"}),HB(1,24,145,85,8,"violet",{d:.4}),
+ R(2,186,30,160,150,"green",.1,{r:12,st:"green"}),T(2,266,56,"LFP","green",17,{b:1,m:1}),
+ T(2,196,80,"Energiedichte","mut",9,{an:"start"}),HB(2,196,85,90,8,"green"),T(2,196,110,"günstig","mut",9,{an:"start"}),HB(2,196,115,130,8,"green",{d:.2}),T(2,196,140,"Lebensdauer","mut",9,{an:"start"}),HB(2,196,145,135,8,"green",{d:.4}),
+ P(3,94,200,"Alltag ≈ 80 %","violet"),P(3,266,200,"100 % okay","green"),
+ P(4,180,16,"Neu: Natrium-Ionen","gold")],
+ info:{was:"Die Zellchemie beschreibt, aus welchen Stoffen die Kathode besteht. Sie bestimmt Reichweite, Preis und Haltbarkeit.",
+ so:"Im Datenblatt steht oft NMC, NCA oder LFP. LFP-Autos erlauben meist ein Ladeziel von 100 % im Alltag.",
+ bed:"Viele Hersteller bieten beides an: LFP für günstigere Modelle, NMC für große Reichweiten.",
+ tipp:"Halte dich beim Ladeziel immer an die Empfehlung im Fahrzeug oder in der Bedienungsanleitung."}},
+{id:"b5",a:"akku",title:"BMS und Kühlung",sub:"Der Aufpasser im Akku",
+ steps:["Jeder Akku hat einen „Aufpasser“: das Batteriemanagementsystem (BMS).",
+ "Es misst ständig Spannung und Temperatur der Zellgruppen.",
+ "Es gleicht die Zellen aus, damit alle gleich voll sind. Das nennt man „Balancing“.",
+ "Kühlflüssigkeit fließt durch Platten unter den Zellen. Im Winter wird der Akku geheizt, im Sommer gekühlt. Wohlfühltemperatur: etwa 20 bis 40 °C.",
+ "Vorkonditionieren: Wer im Navi eine Schnellladesäule als Ziel eingibt, bringt den Akku vorher auf Temperatur – und lädt schneller."],
+ els:[...[0,1,2,3,4,5].map(i=>R(0,40+i*48,60,34,90,"panel2",1,{r:6,st:"mut"})),...[70,58,78,64,74,56].map((h,i)=>B(0,43+i*48,147-h,28,h,"green",{d:.05*i,e:2})),
+ R(1,140,12,80,26,"blue",.9,{r:6}),T(1,180,30,"BMS","white",12,{b:1,m:1}),...[0,1,2,3,4,5].map(i=>Ln(1,180,38,57+i*48,60,"blue",{dash:"3 3",d:.05*i})),
+ ...["3,7 V","3,6 V","3,8 V","3,6 V","3,7 V","3,5 V"].map((v,i)=>T(1,57+i*48,176,v,"mut",8.5,{e:2})),
+ ...[0,1,2,3,4,5].map(i=>B(2,43+i*48,79,28,68,"cyan",{d:.05*i})),...[0,1,2,3,4,5].map(i=>T(2,57+i*48,176,"3,7 V","cyan",8.5,{b:1})),
+ R(3,36,152,282,10,"cyan",.55,{r:4}),FL(3,[[38,157],[316,157]],"white",{n:8,dur:3,r:2}),P(3,300,26,"20–40 °C","cyan"),
+ P(4,180,202,"Vorkonditionieren","orange")],
+ info:{was:"Das BMS ist die Elektronik, die den Akku überwacht und schützt. Das Thermomanagement hält ihn auf der richtigen Temperatur.",
+ so:"Im Winter lädt ein kalter Akku am Schnelllader langsamer. Mit Vorkonditionieren ist er schon warm, wenn du ankommst.",
+ bed:"Ohne BMS könnten einzelne Zellen überladen oder tiefentladen werden – das würde den Akku schädigen.",
+ tipp:"Viele E-Autos kann man per App vorheizen, solange sie am Ladekabel hängen. Dann kommt die Wärme aus dem Netz statt aus dem Akku."}},
+{id:"b6",a:"akku",title:"Lebensdauer und Garantie",sub:"Wie lange hält ein Akku?",
+ steps:["Ein Akku verliert über die Jahre langsam etwas Kapazität. Das nennt man Alterung oder Degradation.",
+ "Den Gesundheitszustand nennt man SoH (State of Health). Neu sind es 100 %.",
+ "Die meisten Hersteller geben 8 Jahre oder 160.000 km Garantie auf den Akku – meist auf mindestens 70 % SoH.",
+ "Die Beispielkurve zeigt: Viele Akkus verlieren in den ersten Jahren etwas, danach nur noch langsam. In der Praxis halten viele Akkus länger als die Garantie.",
+ "Schonend ist: im Alltag zwischen etwa 20 und 80 % laden, Schnellladen nicht übertreiben und das Auto nicht lange voll geladen in der Hitze stehen lassen."],
+ els:[Ln(0,40,170,330,170,"mut"),Ln(0,40,36,40,170,"mut"),T(0,34,44,"100 %","mut",8.5,{an:"end"}),T(0,34,141,"70 %","mut",8.5,{an:"end"}),
+ T(0,40,184,"0 km","mut",8.5,{an:"start"}),T(0,226,184,"160.000 km","mut",8.5),T(0,330,184,"250.000","mut",8.5,{an:"end"}),
+ PATH(1,"M40,40 L70,56 L120,64 L200,72 L270,79 L330,85","green",{w:3}),P(1,100,24,"SoH = 100 % neu","green"),
+ Ln(2,40,137,330,137,"red",{dash:"5 4",w:2}),Ln(2,226,36,226,170,"gold",{dash:"5 4"}),R(2,41,138,185,31,"red",.12),T(2,130,158,"Garantie-Fall","red",9,{b:1}),P(2,272,24,"8 J. / 160.000 km","gold"),
+ C(3,226,74,6,"green",1),RING(3,226,74,16,"green"),T(3,218,100,"≈ 90 % (Beispiel)","green",10,{b:1,m:1,an:"end"}),
+ P(4,180,206,"Alltag: 20–80 % laden","cyan")],
+ info:{was:"Degradation ist der langsame Kapazitätsverlust eines Akkus durch Zeit, Temperatur und Ladezyklen.",
+ so:"Viele Autos zeigen den SoH nicht direkt an. Werkstätten oder spezielle Tests können ihn messen – wichtig beim Gebrauchtwagenkauf.",
+ bed:"Die Garantie schützt vor einem frühen, starken Kapazitätsverlust. Ein Akkutausch ist selten nötig.",
+ tipp:"Beim Gebrauchtkauf nach einem Akku-Zertifikat (SoH-Test) fragen – das schafft Sicherheit."}},
+/* ===== ANTRIEB ===== */
+{id:"m1",a:"antrieb",title:"Wie ein E-Motor dreht",sub:"Das Drehfeld",
+ steps:["Ein E-Motor hat zwei Hauptteile: den festen Stator außen und den drehenden Rotor innen.",
+ "Im Stator sitzen Kupferspulen. Fließt Strom hindurch, werden sie zu Elektromagneten.",
+ "Die Spulen werden nacheinander eingeschaltet. So entsteht ein Magnetfeld, das im Kreis wandert – das Drehfeld.",
+ "Der Rotor ist selbst magnetisch und läuft dem Drehfeld hinterher. Er dreht sich – und mit ihm über das Getriebe die Räder.",
+ "Je schneller das Drehfeld kreist, desto schneller dreht der Motor. E-Motoren schaffen oft 15.000 bis über 20.000 Umdrehungen pro Minute."],
+ els:[MOT(0,110,110,84,"stator"),MOT(0,110,110,84,"rotor",0,{e:3}),P(0,285,40,"Stator (fest)","blue"),P(0,285,70,"Rotor (dreht)","orange"),
+ MOT(1,110,110,84,"coils"),P(1,285,110,"Kupferspulen","gold"),
+ MOT(2,110,110,84,"field",.3,{e:4}),P(2,285,140,"Drehfeld","cyan"),
+ MOT(3,110,110,84,"rotor",.3,{e:4}),P(3,285,170,"Rotor folgt","orange"),
+ MOT(4,110,110,84,"field",1),MOT(4,110,110,84,"rotor",1),P(4,285,200,"bis 20.000 U/min","green")],
+ info:{was:"Ein E-Motor wandelt elektrische Energie über Magnetkräfte in Drehbewegung um.",
+ so:"Außen der Stator mit Kupferwicklungen, innen der Rotor auf der Welle. Beide berühren sich nicht – dazwischen ist ein schmaler Luftspalt.",
+ bed:"Weil es keine Explosionen, Ventile oder Kolben gibt, läuft ein E-Motor leise, vibrationsarm und nahezu verschleißfrei.",
+ tipp:"Ein E-Motor kann auch umgekehrt arbeiten: als Generator. Das nutzt die Rekuperation."}},
+{id:"m2",a:"antrieb",title:"Die Motorarten",sub:"PSM, ASM und SSM",
+ steps:["In E-Autos gibt es drei häufige Bauarten von Motoren.",
+ "PSM – permanenterregte Synchronmaschine: Im Rotor stecken starke Dauermagnete. Sehr effizient, braucht aber seltene Erden.",
+ "ASM – Asynchronmaschine: Der Rotor hat keine Magnete, das Magnetfeld wird im Rotor erzeugt (induziert). Robust und günstig, etwas weniger effizient.",
+ "SSM – stromerregte Synchronmaschine: Der Rotor wird über Strom magnetisiert. BMW setzt sie ein – ganz ohne seltene Erden.",
+ "Viele Autos kombinieren zwei Motoren, einen pro Achse. So entsteht Allradantrieb."],
+ els:[T(0,180,24,"3 Bauarten","tx",15,{b:1,m:1,e:4}),
+ C(1,60,92,40,"panel2",1,{st:"red"}),R(1,38,84,22,16,"red",1,{r:3}),R(1,60,84,22,16,"blue",1,{r:3}),T(1,49,96,"N","white",10,{b:1}),T(1,71,96,"S","white",10,{b:1}),
+ T(1,60,154,"PSM","red",16,{b:1,m:1}),T(1,60,172,"Dauermagnete","mut",9),T(1,60,186,"seltene Erden","mut",9),
+ C(2,180,92,40,"panel2",1,{st:"green"}),...[-24,-12,0,12,24].map(dx=>Ln(2,180+dx,70,180+dx,114,"green",{w:2.5})),Ln(2,154,70,206,70,"green",{w:2.5}),Ln(2,154,114,206,114,"green",{w:2.5}),
+ T(2,180,154,"ASM","green",16,{b:1,m:1}),T(2,180,172,"Feld induziert","mut",9),T(2,180,186,"robust, günstig","mut",9),
+ C(3,300,92,40,"panel2",1,{st:"blue"}),PATH(3,"M276,92 q6,-14 12,0 q6,14 12,0 q6,-14 12,0 q6,14 12,0","gold",{w:3}),E(3,300,72,"⚡",14),
+ T(3,300,154,"SSM","blue",16,{b:1,m:1}),T(3,300,172,"Strom im Rotor","mut",9),T(3,300,186,"ohne seltene Erden","mut",9),P(3,300,206,"BMW","blue"),
+ P(4,180,24,"2 Motoren = Allrad (xDrive)","green")],
+ info:{was:"Die Motorarten unterscheiden sich darin, wie der Rotor magnetisch wird: durch Dauermagnete, durch Induktion oder durch Strom.",
+ so:"Im Datenblatt steht z. B. „PSM“, „ASM“ oder „stromerregte Synchronmaschine“ (auch FSM oder EESM genannt).",
+ bed:"Seltene Erden sind teuer und kommen größtenteils aus wenigen Ländern. Motoren ohne sie machen unabhängiger.",
+ tipp:"Bei Allrad-E-Autos schaltet sich ein Motor oft ab, wenn er nicht gebraucht wird – das spart Strom."}},
+{id:"m3",a:"antrieb",title:"Der Wechselrichter",sub:"Aus Gleichstrom wird Drehstrom",
+ steps:["Der Akku liefert Gleichstrom (DC): Die Spannung bleibt immer gleich, z. B. 800 Volt.",
+ "Der Motor braucht aber Drehstrom: drei Wechselströme, die zeitversetzt auf und ab schwingen.",
+ "Der Wechselrichter (Inverter) macht das: Schnelle Halbleiter-Schalter schalten den Gleichstrom tausende Male pro Sekunde ein und aus.",
+ "Die Frequenz bestimmt die Drehzahl, die Stromstärke die Kraft. So regelt der Inverter, wie stark das Auto beschleunigt.",
+ "Moderne Inverter nutzen Siliziumkarbid-Chips (SiC). Sie verlieren weniger Energie als Wärme – das bringt Reichweite."],
+ els:[R(0,14,64,70,60,"green",.15,{r:8,st:"green"}),T(0,49,90,"Akku","green",11,{b:1}),T(0,49,110,"DC","tx",13,{b:1,m:1}),
+ Ln(0,14,160,84,160,"green",{w:2.5}),T(0,49,180,"800 V konstant","mut",8.5),
+ C(1,316,94,30,"panel2",1,{st:"violet"}),T(1,316,144,"Motor","violet",11,{b:1}),
+ PATH(1,sinP(250,350,185,13,1.5,0),"red",{w:2}),PATH(1,sinP(250,350,185,13,1.5,2.094),"gold",{w:2,d:.2}),PATH(1,sinP(250,350,185,13,1.5,4.189),"blue",{w:2,d:.4}),T(1,300,214,"Drehstrom (3 Phasen)","mut",8.5),
+ R(2,128,56,90,76,"orange",.15,{r:10,st:"orange"}),T(2,173,74,"Wechselrichter","orange",10,{b:1}),
+ ...[0,1,2].flatMap(i=>[0,1].map(j=>R(2,141+i*24,86+j*22,16,14,"orange",1,{r:3,bl:.25,ph:(i*2+j)*.09}))),
+ FL(2,[[84,94],[128,94]],"green",{n:3,dur:1}),FL(2,[[218,94],[286,94]],"violet",{n:4,dur:1}),
+ SPIN(3,316,94,22,"violet",{sp:2}),T(3,173,156,"Frequenz → Drehzahl","tx",9.5,{b:1}),T(3,173,172,"Stromstärke → Kraft","tx",9.5,{b:1}),
+ P(4,173,34,"SiC-Chips: weniger Verlust","cyan")],
+ info:{was:"Der Wechselrichter ist die Leistungselektronik zwischen Akku und Motor. Er formt Gleichstrom in Drehstrom um – und beim Bremsen zurück.",
+ so:"Ein kompakter Kasten direkt am Motor, mit dicken orangefarbenen Hochvolt-Kabeln und eigener Kühlung.",
+ bed:"Der Inverter ist das „Gaspedal“ des E-Autos: Er bestimmt jede Sekunde, wie viel Kraft der Motor abgibt.",
+ tipp:"Beim Gen6-Antrieb der BMW Neuen Klasse kommen Siliziumkarbid-Inverter für 800 Volt zum Einsatz."}},
+{id:"m4",a:"antrieb",title:"Rekuperation",sub:"Bremsen mit dem Motor",
+ steps:["Beim Gasgeben fließt Energie vom Akku zum Motor und treibt die Räder an.",
+ "Geht man vom Fahrpedal, arbeitet der Motor plötzlich als Generator: Die Räder drehen ihn – und er erzeugt Strom.",
+ "Dieser Strom fließt zurück in den Akku. Das heißt Rekuperation (Rückgewinnung).",
+ "Gleichzeitig bremst das Auto dabei ab. Viele E-Autos kann man so fast nur mit einem Pedal fahren („One-Pedal-Driving“).",
+ "Gerade in der Stadt holt man so viel Bremsenergie zurück. Die normalen Bremsen werden geschont."],
+ els:[Ln(0,0,170,360,170,"line",{w:2}),Ln(0,292,110,330,110,"mut",{dash:"6 5"}),Ln(0,300,130,344,130,"mut",{dash:"6 5"}),CAR(0,80,170,1,"cyan"),
+ R(0,145,132,70,12,"green",1,{r:4}),SPIN(0,235,124,9,"violet"),
+ FL(0,[[215,136],[228,128]],"gold",{n:3,dur:.8,e:1}),P(0,180,22,"Gas: Akku → Motor","gold",{e:1}),
+ FL(1,[[235,152],[235,136]],"cyan",{n:3,dur:.8}),P(1,180,22,"Motor = Generator","cyan",{e:2}),
+ FL(2,[[228,128],[214,136]],"green",{n:3,dur:.8}),BAT(2,280,12,60,24,.85,"green"),P(2,180,22,"Strom zurück in den Akku","green",{e:3}),
+ E(3,40,60,"🦶",22),A(3,170,196,230,196,"red"),P(3,104,196,"Auto bremst ab","red"),P(3,180,22,"One-Pedal-Driving","orange",{e:4}),
+ P(4,180,22,"Bremsen werden geschont","blue")],
+ info:{was:"Rekuperation heißt: Der E-Motor arbeitet beim Verzögern als Generator und lädt den Akku.",
+ so:"Im Display leuchtet beim Rollen oft eine grüne Anzeige oder ein „Laden“-Balken. Das Auto wird spürbar langsamer.",
+ bed:"Energie, die beim Verbrenner als Wärme in den Bremsscheiben verloren geht, wird beim E-Auto wieder nutzbar.",
+ tipp:"Weil die Bremsen so wenig genutzt werden, können sie rosten. Ab und zu kräftig bremsen hält sie sauber."}},
+{id:"m5",a:"antrieb",title:"Drehmoment und ein Gang",sub:"Warum E-Autos so kräftig anfahren",
+ steps:["Drehmoment ist die Kraft, mit der der Motor die Räder dreht.",
+ "Ein E-Motor hat sein volles Drehmoment schon ab der ersten Umdrehung. Darum beschleunigen E-Autos so kräftig aus dem Stand.",
+ "Ein Verbrenner muss erst hochdrehen, bis er richtig Kraft hat. Dafür braucht er viele Gänge.",
+ "Weil der E-Motor so einen großen Drehzahlbereich hat, reicht meist ein einziger Gang – eine feste Untersetzung zu den Rädern.",
+ "Keine Kupplung, kein Schalten: Das macht E-Autos einfach zu fahren und spart Bauteile."],
+ els:[Ln(0,40,180,340,180,"mut"),Ln(0,40,30,40,180,"mut"),T(0,46,26,"Drehmoment","mut",9,{an:"start"}),T(0,340,194,"Drehzahl →","mut",9,{an:"end"}),
+ PATH(1,"M40,60 L170,60 Q230,62 260,100 Q290,130 335,145","cyan",{w:3}),P(1,112,44,"E-Motor: sofort voll da","cyan"),
+ PATH(2,"M40,170 Q90,150 130,110 Q170,82 210,85 Q260,95 300,140","orange",{w:3}),P(2,232,128,"Verbrenner","orange"),
+ E(3,300,58,"⚙️",20),T(3,300,84,"1 Gang","tx",11,{b:1,m:1}),T(3,300,100,"statt 6 bis 9","mut",9),
+ P(4,190,208,"keine Kupplung · kein Schalten","green")],
+ info:{was:"Drehmoment (in Newtonmeter, Nm) ist die Drehkraft eines Motors. Leistung ist Drehmoment mal Drehzahl.",
+ so:"Beim Anfahren an der Ampel drückt ein E-Auto sofort kräftig in den Sitz – ohne Verzögerung.",
+ bed:"Ein Gang reicht, weil der E-Motor von 0 bis zu sehr hohen Drehzahlen effizient arbeitet.",
+ tipp:"Rückwärts fährt ein E-Auto ganz einfach: Der Motor dreht dann nur andersherum – ein Rückwärtsgang ist nicht nötig."}},
+{id:"m6",a:"antrieb",title:"Der Wirkungsgrad",sub:"Wie viel Energie kommt an?",
+ steps:["Wirkungsgrad heißt: Wie viel der eingesetzten Energie kommt wirklich an den Rädern an?",
+ "Beim Verbrenner wird der Großteil der Energie im Benzin zu Wärme. Nur etwa ein Viertel bis ein Drittel treibt das Auto an.",
+ "Beim E-Auto kommen vom Strom im Akku rund 80 bis 90 % an den Rädern an.",
+ "Darum braucht ein E-Auto für 100 km nur etwa 15 bis 20 kWh. In 7 Litern Benzin stecken dagegen über 60 kWh.",
+ "Dazu kommt: Beim Bremsen holt das E-Auto Energie zurück – der Verbrenner verheizt sie in den Bremsscheiben."],
+ els:[T(0,20,58,"Verbrenner","orange",11,{b:1,an:"start"}),R(0,20,66,320,22,"line",.5,{r:6}),T(0,20,118,"Elektroauto","cyan",11,{b:1,an:"start"}),R(0,20,126,320,22,"line",.5,{r:6}),
+ HB(1,20,66,88,22,"orange"),T(1,114,82,"25–30 %","tx",10,{b:1,an:"start"}),T(1,250,82,"Rest = Wärme","red",9.5,{b:1,an:"start"}),
+ HB(2,20,126,272,22,"cyan"),T(2,297,142,"80–90 %","tx",10,{b:1,an:"start"}),
+ T(3,90,178,"E-Auto","cyan",10,{b:1}),T(3,90,200,"15–20 kWh","tx",13,{b:1,m:1}),T(3,180,198,"vs.","mut",11),T(3,270,178,"7 l Benzin","orange",10,{b:1}),T(3,270,200,"≈ 62 kWh","tx",13,{b:1,m:1}),
+ P(4,180,22,"+ Rekuperation beim Bremsen","green")],
+ info:{was:"Der Wirkungsgrad ist das Verhältnis von nutzbarer zu eingesetzter Energie.",
+ so:"Ein Verbrenner wird heiß, braucht einen großen Kühler und gibt viel Wärme über den Auspuff ab. Ein E-Antrieb bleibt viel kühler.",
+ bed:"Der hohe Wirkungsgrad ist der Hauptgrund, warum E-Autos pro Kilometer so wenig Energie brauchen.",
+ tipp:"Rechnung: 1 Liter Benzin enthält rund 8,9 kWh Energie. 7 Liter sind also etwa 62 kWh."}},
+/* ===== LADEN ===== */
+{id:"l1",a:"laden",title:"AC und DC",sub:"Wechselstrom und Gleichstrom",
+ steps:["Aus der Steckdose und der Wallbox kommt Wechselstrom (AC). Der Akku kann aber nur Gleichstrom (DC) speichern.",
+ "AC-Laden: Ein Gleichrichter im Auto – der Bordlader – wandelt den Wechselstrom um. Er ist klein, darum meist 11 kW, manchmal 22 kW.",
+ "DC-Laden: Die große Ladesäule wandelt selbst um und schickt Gleichstrom direkt in den Akku – am Bordlader vorbei.",
+ "So sind 150, 300 oder sogar 400 kW möglich. Der BMW iX3 lädt so in 21 Minuten von 10 auf 80 %.",
+ "Faustregel: AC zuhause und bei der Arbeit (langsam, günstig), DC unterwegs auf der Langstrecke (schnell, teurer)."],
+ els:[R(0,130,10,216,168,"panel2",.6,{r:14,st:"line"}),T(0,330,26,"Auto","mut",9,{b:1,an:"end"}),BAT(0,260,80,72,28,.6,"green"),
+ R(0,14,36,56,50,"blue",.15,{r:8,st:"blue"}),T(0,42,58,"Wallbox","blue",9,{b:1}),T(0,42,76,"AC ∿","tx",11,{b:1,m:1}),
+ R(1,160,40,64,34,"orange",.2,{r:8,st:"orange"}),T(1,192,61,"Bordlader","orange",9.5,{b:1}),
+ FL(1,[[70,57],[160,57]],"blue",{n:4,dur:1.4}),T(1,112,49,"11 kW","blue",10,{b:1}),FL(1,[[224,57],[245,57],[245,94],[258,94]],"green",{n:3,dur:1}),
+ R(2,14,120,56,56,"red",.15,{r:8,st:"red"}),T(2,42,142,"Säule","red",9,{b:1}),T(2,42,160,"DC","tx",11,{b:1,m:1}),
+ FL(2,[[70,148],[296,148],[296,110]],"red",{n:6,dur:1.4}),P(2,206,164,"am Bordlader vorbei","red"),
+ T(3,190,140,"bis 400 kW","red",11,{b:1}),
+ P(4,90,202,"AC: zuhause","blue"),P(4,262,202,"DC: Langstrecke","red")],
+ info:{was:"AC (Wechselstrom) ändert ständig die Richtung, DC (Gleichstrom) fließt immer in eine Richtung. Akkus speichern nur Gleichstrom.",
+ so:"AC-Ladepunkte sind kleine Säulen oder Wallboxen, oft ohne Kabel. DC-Schnelllader sind große Säulen mit dickem, fest angebrachtem Kabel.",
+ bed:"Wie schnell AC-Laden geht, bestimmt der Bordlader im Auto – nicht die Säule. Bei DC bestimmt das Auto mit, wie viel es annimmt.",
+ tipp:"Eine 22-kW-Säule bringt nichts extra, wenn das Auto nur einen 11-kW-Bordlader hat."}},
+{id:"l2",a:"laden",title:"Die Ladestecker",sub:"Typ 2 und CCS",
+ steps:["In Europa gibt es zwei wichtige Ladestecker.",
+ "Typ 2: der Standard-Stecker für Wechselstrom (AC) – an Wallboxen und vielen öffentlichen Säulen. Er hat 7 Kontakte.",
+ "CCS (Combo 2): oben Typ 2, unten zwei dicke Kontakte für Gleichstrom (DC). Damit lädt man an Schnellladesäulen.",
+ "Notladen an der Haushaltssteckdose (Schuko) geht mit einem mobilen Ladegerät – aber nur langsam, mit etwa 2,3 kW.",
+ "Gut zu wissen: An DC-Säulen hängt das Kabel schon dran. Für AC-Säulen braucht man meist ein eigenes Typ-2-Kabel."],
+ els:[T(0,180,24,"2 Stecker in Europa","tx",15,{b:1,m:1,e:4}),
+ RAW(1,'<path d="M55.1,70 L124.9,70 A46,46 0 1 1 55.1,70 Z" style="fill:var(--panel2);stroke:var(--blue);stroke-width:3"/>'),
+ ...[[80,82,5],[100,82,5],[68,104,7],[90,104,7],[112,104,7],[78,126,7],[102,126,7]].map((p,i)=>C(1,p[0],p[1],p[2],"blue",1,{d:.05*i})),
+ T(1,90,168,"Typ 2 · AC","blue",12,{b:1,m:1}),T(1,90,184,"bis 22 kW","mut",9),
+ RAW(2,'<path d="M245.5,60 L294.5,60 A36,36 0 1 1 245.5,60 Z" style="fill:var(--panel2);stroke:var(--red);stroke-width:3"/><rect x="242" y="114" width="56" height="34" rx="12" style="fill:var(--panel2);stroke:var(--red);stroke-width:3"/>'),
+ ...[[262,72,4],[278,72,4],[270,92,6]].map((p,i)=>C(2,p[0],p[1],p[2],"red",1,{d:.05*i})),C(2,257,131,9,"red",1,{d:.2}),C(2,283,131,9,"red",1,{d:.3}),
+ T(2,270,168,"CCS · DC","red",12,{b:1,m:1}),T(2,270,184,"bis 400 kW","mut",9),
+ P(3,180,204,"Schuko: nur ca. 2,3 kW","gold"),
+ P(4,180,24,"DC: Kabel hängt dran","green")],
+ info:{was:"Typ 2 ist der europäische Standard für AC-Laden, CCS (Combined Charging System) der Standard für DC-Schnellladen.",
+ so:"Typ 2 ist rund mit abgeflachter Oberseite. CCS sieht aus wie Typ 2 mit einem zusätzlichen „Unterteil“ mit zwei dicken Polen.",
+ bed:"Dank einheitlicher Stecker passen fast alle neuen E-Autos in Europa an fast alle Säulen.",
+ tipp:"Für längeres Laden an der Haushaltssteckdose sollte ein Elektriker die Leitung prüfen – Dauerlast ist anstrengend für alte Leitungen."}},
+{id:"l3",a:"laden",title:"Die Wallbox zuhause",sub:"Laden über Nacht",
+ steps:["Am bequemsten lädt man zuhause an einer Wallbox – einer fest installierten Ladestation an der Wand.",
+ "Üblich sind 11 kW. Damit ist ein Akku über Nacht voll.",
+ "Eine Wallbox bis 11 kW muss beim Netzbetreiber angemeldet werden. Bei mehr als 11 kW (z. B. 22 kW) braucht man seine Genehmigung.",
+ "Anschließen darf nur ein Elektriker: eigene Leitung, Sicherung und ein Fehlerstromschutz, der auch Gleichstrom-Fehler erkennt.",
+ "Seit 2024 kann man für die Wallbox ein günstigeres Netzentgelt bekommen. Dafür darf der Netzbetreiber die Leistung bei Engpässen begrenzen (§ 14a EnWG)."],
+ els:[Ln(0,0,180,360,180,"line",{w:2}),R(0,10,20,120,160,"blk",1,{r:6}),R(0,40,60,44,60,"panel2",1,{r:8,st:"cyan"}),C(0,62,76,4,"green",1),RING(0,62,76,10,"green"),
+ PATH(0,"M62,120 Q70,170 140,160 Q160,156 164,142","mut",{w:3}),CAR(0,150,180,.95,"cyan"),
+ FL(1,[[62,120],[72,162],[140,160],[164,142]],"gold",{n:5,dur:1.6}),P(1,250,28,"11 kW · über Nacht voll","gold"),
+ P(2,250,58,"bis 11 kW: anmelden","blue",{e:3}),P(2,250,84,"über 11 kW: Genehmigung","red",{e:3}),
+ E(3,196,62,"👷",26,{e:4}),T(3,280,58,"Elektriker","tx",11,{b:1,e:4}),T(3,280,74,"FI-Schutz (DC)","mut",9.5,{e:4}),
+ P(4,250,66,"§ 14a: günstigeres Netzentgelt","green")],
+ info:{was:"Eine Wallbox ist eine fest installierte AC-Ladestation für zuhause oder in der Firma – sicherer und schneller als die Steckdose.",
+ so:"Ein Kasten an der Wand mit Typ-2-Kabel oder -Buchse, oft mit App, Zugangsschutz und Stromzähler.",
+ bed:"Wer zuhause laden kann, fährt am günstigsten und muss nur selten an öffentliche Säulen.",
+ tipp:"Mit Solaranlage lohnt sich eine Wallbox, die den Überschuss vom Dach nutzt (PV-Überschussladen)."}},
+{id:"l4",a:"laden",title:"Die Ladekurve",sub:"Warum 10 bis 80 %?",
+ steps:["Am Schnelllader lädt ein Akku nicht immer gleich schnell. Das zeigt die Ladekurve.",
+ "Bei niedrigem Ladestand nimmt der Akku sehr viel Leistung auf – beim BMW iX3 bis zu 400 kW.",
+ "Je voller er wird, desto mehr drosselt das Auto die Leistung, um die Zellen zu schonen.",
+ "Ab etwa 80 % wird es richtig langsam. Die letzten 20 % dauern oft fast so lange wie der ganze Rest.",
+ "Darum gilt auf Reisen: von etwa 10 auf 80 % laden und weiterfahren. Beim iX3 dauert das rund 21 Minuten."],
+ els:[Ln(0,40,180,340,180,"mut"),Ln(0,40,30,40,180,"mut"),T(0,34,48,"400","mut",8.5,{an:"end"}),T(0,34,116,"200","mut",8.5,{an:"end"}),T(0,34,183,"0","mut",8.5,{an:"end"}),T(0,46,26,"kW","mut",9,{an:"start"}),
+ T(0,70,194,"10 %","mut",8.5),T(0,190,194,"50 %","mut",8.5),T(0,280,194,"80 %","mut",8.5),T(0,338,194,"100 %","mut",8.5,{an:"end"}),
+ PATH(1,"M70,61 L100,44 L130,51","cyan",{w:3}),P(1,170,30,"bis 400 kW","cyan"),
+ PATH(2,"M130,51 L190,78 L250,112 L280,132","gold",{w:3}),
+ R(3,280,30,60,150,"red",.1),PATH(3,"M280,132 L310,156 L340,173","red",{w:3}),T(3,310,46,"langsam","red",9.5,{b:1}),
+ R(4,70,56,210,124,"green",.08,{st:"green"}),P(4,175,160,"10 → 80 % ≈ 21 min","green")],
+ info:{was:"Die Ladekurve zeigt die Ladeleistung (kW) abhängig vom Ladestand (%).",
+ so:"Im Auto oder in der App siehst du, wie die kW-Anzeige beim Laden langsam sinkt.",
+ bed:"Wichtig ist nicht die Spitzenleistung, sondern wie lange die Kurve hoch bleibt.",
+ tipp:"Mit warmem Akku (Vorkonditionieren) ist die Kurve deutlich besser – besonders im Winter."}},
+{id:"l5",a:"laden",title:"Ladezeit berechnen",sub:"Eine einfache Formel",
+ steps:["Wie lange dauert das Laden? Mit einer einfachen Formel kannst du es selbst ausrechnen.",
+ "Ladezeit (Stunden) = Energie, die rein soll (kWh) ÷ Ladeleistung (kW).",
+ "Beispiel Wallbox: 55 kWh sollen rein, die Wallbox lädt mit 11 kW. 55 ÷ 11 = 5 Stunden.",
+ "Dazu kommen Ladeverluste: Ein Teil der Energie wird zu Wärme. Rechne beim AC-Laden mit etwa 10 % mehr – also rund 5,5 Stunden.",
+ "Beispiel Schnelllader: 60 kWh mit durchschnittlich 200 kW: 60 ÷ 200 = 0,3 Stunden = 18 Minuten."],
+ els:[E(0,180,100,"⏱️",40,{e:1}),
+ T(1,180,44,"Zeit = kWh ÷ kW","cyan",18,{b:1,m:1}),
+ R(2,20,66,320,50,"panel2",1,{r:12,st:"blue"}),E(2,44,91,"🏠",20),T(2,186,88,"55 kWh ÷ 11 kW","tx",14,{b:1,m:1}),T(2,186,107,"= 5 Stunden","blue",12,{b:1,m:1}),
+ T(3,180,138,"+ ca. 10 % Verluste → ≈ 5,5 h","orange",11,{b:1,m:1}),
+ R(4,20,154,320,54,"panel2",1,{r:12,st:"red"}),E(4,44,181,"⚡",20),T(4,186,176,"60 kWh ÷ 200 kW = 0,3 h","tx",13,{b:1,m:1}),T(4,186,197,"= 18 Minuten","red",12,{b:1,m:1})],
+ info:{was:"Die Ladezeit ergibt sich aus der Energiemenge geteilt durch die Ladeleistung.",
+ so:"0,3 Stunden in Minuten: 0,3 × 60 = 18 Minuten. 0,5 Stunden sind 30 Minuten.",
+ bed:"Mit der Formel kannst du Pausen auf Reisen planen und weißt, ob eine Nacht an der Wallbox reicht.",
+ tipp:"Beim Schnellladen gilt die durchschnittliche Leistung, nicht die Spitzenleistung – wegen der Ladekurve."}},
+{id:"l6",a:"laden",title:"Bidirektionales Laden",sub:"Strom kann auch zurück",
+ steps:["Bisher fließt Strom nur in eine Richtung: ins Auto. Bidirektionales Laden heißt, der Strom kann auch wieder heraus.",
+ "V2L (Vehicle to Load): Das Auto versorgt Geräte – z. B. eine Kaffeemaschine beim Campen oder Werkzeug.",
+ "V2H (Vehicle to Home): Das Auto versorgt abends das eigene Haus, z. B. mit dem Solarstrom vom Tag.",
+ "V2G (Vehicle to Grid): Viele Autos speisen gemeinsam ins Stromnetz ein und stützen es – wie ein riesiger Speicher.",
+ "Dafür braucht es ein passendes Auto, eine bidirektionale Wallbox und die passenden Regeln. Die BMW Neue Klasse ist dafür vorbereitet."],
+ els:[Ln(0,60,150,280,150,"line",{w:2}),CAR(0,110,150,.7,"cyan"),A(0,180,20,180,80,"mut",{e:1}),
+ E(1,40,118,"☕",24),FL(1,[[112,126],[58,120]],"gold",{n:3,dur:1}),T(1,40,152,"V2L","gold",12,{b:1,m:1}),
+ E(2,306,56,"🏠",30),E(2,340,24,"☀️",16),FL(2,[[245,118],[292,74]],"green",{n:3,dur:1}),T(2,306,96,"V2H","green",12,{b:1,m:1}),
+ PATH(3,"M300,198 L310,150 L320,198 M303,184 L317,184 M306,170 L314,170 M294,158 L326,158","mut",{w:2}),FL(3,[[245,134],[296,162]],"blue",{n:3,dur:1}),T(3,310,214,"V2G · Netz","blue",10,{b:1,m:1}),
+ P(4,170,200,"V2L · V2H · V2G","cyan")],
+ info:{was:"Beim bidirektionalen Laden kann Strom aus dem Autoakku wieder entnommen werden – für Geräte, das Haus oder das Netz.",
+ so:"V2L funktioniert oft mit einem Adapter an der Ladebuchse oder einer Steckdose im Auto. Für V2H und V2G braucht man eine spezielle Wallbox.",
+ bed:"Ein E-Auto-Akku speichert so viel Strom wie mehrere Hausspeicher. Er könnte helfen, Solarstrom besser zu nutzen.",
+ tipp:"Vor dem Kauf prüfen: Kann mein Auto bidirektional laden – und erlaubt das der Hersteller für meine Wallbox?"}},
+/* ===== REICHWEITE & KOSTEN ===== */
+{id:"k1",a:"alltag",title:"Der Verbrauch",sub:"kWh pro 100 km",
+ steps:["Beim Verbrenner misst man den Verbrauch in Litern pro 100 km. Beim E-Auto in Kilowattstunden pro 100 km (kWh/100 km).",
+ "Ein Kleinwagen braucht etwa 13 bis 15 kWh, die Mittelklasse 15 bis 18 kWh, ein großes SUV über 20 kWh.",
+ "Reichweite = Akkugröße ÷ Verbrauch × 100. Beispiel: 75 kWh ÷ 15 kWh × 100 = 500 km.",
+ "Der BMW iX3 50 xDrive hat 108,7 kWh nutzbar. Bei 15 kWh/100 km sind das rechnerisch rund 725 km.",
+ "Im Bordcomputer siehst du deinen Verbrauch. Eine ruhige, vorausschauende Fahrweise spart am meisten."],
+ els:[T(0,90,62,"⛽ l/100 km","orange",13,{b:1,m:1}),A(0,150,58,200,58,"mut"),T(0,270,62,"⚡ kWh/100 km","cyan",13,{b:1,m:1}),
+ B(1,60,144,50,56,"green",{e:2}),B(1,150,134,50,66,"gold",{d:.2,e:2}),B(1,240,112,50,88,"red",{d:.4,e:2}),
+ T(1,85,138,"13–15","tx",10,{b:1,m:1,e:2}),T(1,175,128,"15–18","tx",10,{b:1,m:1,e:2}),T(1,265,106,"20+","tx",10,{b:1,m:1,e:2}),
+ T(1,85,214,"Kleinwagen","mut",9,{e:2}),T(1,175,214,"Mittelklasse","mut",9,{e:2}),T(1,265,214,"SUV","mut",9,{e:2}),
+ T(2,180,108,"Reichweite = Akku ÷ Verbrauch × 100","tx",11.5,{b:1,m:1}),T(2,180,132,"75 ÷ 15 × 100 = 500 km","cyan",14,{b:1,m:1}),
+ R(3,40,152,280,48,"panel2",1,{r:12,st:"blue"}),T(3,180,172,"BMW iX3: 108,7 ÷ 15 × 100","tx",11,{b:1,m:1}),T(3,180,191,"≈ 725 km","blue",13,{b:1,m:1}),
+ P(4,180,24,"Ruhig fahren spart am meisten","green")],
+ info:{was:"Der Verbrauch sagt, wie viel Energie das Auto für 100 km braucht – beim E-Auto in kWh.",
+ so:"Im Bordcomputer steht z. B. „16,8 kWh/100 km“. Kurzstrecke im Winter treibt den Wert nach oben.",
+ bed:"Mit Verbrauch und Akkugröße kannst du die Reichweite selbst ausrechnen.",
+ tipp:"Ab der Steckdose gemessen ist der Verbrauch etwas höher als im Bordcomputer – wegen der Ladeverluste."}},
+{id:"k2",a:"alltag",title:"Was die Reichweite beeinflusst",sub:"Tempo, Kälte, Heizung",
+ steps:["Wie weit ein E-Auto kommt, hängt stark von den Bedingungen ab.",
+ "Tempo: Der Luftwiderstand wächst mit dem Quadrat der Geschwindigkeit. Bei 130 statt 100 km/h ist er fast 70 % höher.",
+ "Kälte: Bei Frost ist der Akku träger und Heizen kostet Strom. Im Winter sinkt die Reichweite oft um 20 bis 30 %.",
+ "Eine Wärmepumpe heizt sehr sparsam und holt im Winter spürbar Reichweite zurück. Sitz- und Lenkradheizung sind noch effizienter als warme Luft.",
+ "Außerdem zählen Steigungen, Reifen, Zuladung und Dachboxen. Bergab holt die Rekuperation einen Teil zurück."],
+ els:[T(0,20,30,"Reichweite","mut",10,{b:1,an:"start"}),HB(0,20,38,320,20,"green"),T(0,340,74,"Beispiel: 500 km","green",10,{b:1,an:"end"}),
+ R(1,262,38,78,20,"red",.75,{r:4}),E(1,30,104,"🏎️",20),T(1,48,100,"100 → 130 km/h","tx",10,{b:1,an:"start"}),T(1,48,114,"≈ 70 % mehr Luftwiderstand","mut",9,{an:"start"}),
+ R(2,196,38,66,20,"blue",.75),E(2,30,148,"❄️",20),T(2,48,144,"Frost","tx",10,{b:1,an:"start"}),T(2,48,158,"−20 bis −30 %","mut",9,{an:"start"}),
+ E(3,212,104,"♨️",20),T(3,230,100,"Wärmepumpe","tx",10,{b:1,an:"start"}),T(3,230,114,"spart Heizstrom","mut",9,{an:"start"}),
+ E(4,212,148,"⛰️",20),T(4,230,144,"Berge, Reifen,","tx",10,{b:1,an:"start"}),T(4,230,158,"Zuladung, Dachbox","mut",9,{an:"start"}),P(4,180,198,"Bergab: Rekuperation","green")],
+ info:{was:"Die Reichweite ist keine feste Zahl. Sie hängt von Tempo, Temperatur, Strecke und Fahrweise ab.",
+ so:"Im Winter auf der Autobahn sinkt die angezeigte Restreichweite schneller als im Sommer in der Stadt.",
+ bed:"Wer langsamer fährt und vorheizt, solange das Auto am Kabel hängt, kommt deutlich weiter.",
+ tipp:"Rechne selbst: 1,3 × 1,3 = 1,69 – also fast 70 % mehr Luftwiderstand bei 130 km/h."}},
+{id:"k3",a:"alltag",title:"Kosten pro 100 km",sub:"Strom gegen Benzin",
+ steps:["Was kosten 100 km? Das hängt vor allem davon ab, wo du lädst. Wir rechnen mit 18 kWh pro 100 km.",
+ "Zuhause: 18 kWh × 0,35 € = 6,30 € pro 100 km (Beispiel-Strompreis).",
+ "Mit eigener Solaranlage wird es noch günstiger. Rechnet man mit etwa 10 Cent pro kWh, sind es nur 1,80 €.",
+ "Am Schnelllader: 18 kWh × 0,59 € = 10,62 € pro 100 km.",
+ "Zum Vergleich ein Benziner: 7 Liter × 1,75 € = 12,25 €. Dazu ist ein E-Auto meist günstiger in der Wartung: kein Ölwechsel, weniger Bremsenverschleiß."],
+ els:[T(0,180,110,"Was kosten 100 km?","tx",15,{b:1,m:1,e:1}),
+ E(1,24,48,"🏠",16),T(1,40,40,"Zuhause · 0,35 €/kWh","mut",9,{an:"start"}),HB(1,40,44,123,14,"cyan"),T(1,169,56,"6,30 €","tx",10,{b:1,m:1,an:"start"}),
+ E(2,24,88,"☀️",16),T(2,40,80,"Solar · ca. 0,10 €/kWh","mut",9,{an:"start"}),HB(2,40,84,35,14,"green"),T(2,81,96,"1,80 €","tx",10,{b:1,m:1,an:"start"}),
+ E(3,24,128,"⚡",16),T(3,40,120,"Schnelllader · 0,59 €/kWh","mut",9,{an:"start"}),HB(3,40,124,208,14,"gold"),T(3,254,136,"10,62 €","tx",10,{b:1,m:1,an:"start"}),
+ E(4,24,168,"⛽",16),T(4,40,160,"Benzin · 7 l × 1,75 €","mut",9,{an:"start"}),HB(4,40,164,240,14,"orange"),T(4,286,176,"12,25 €","tx",10,{b:1,m:1,an:"start"}),
+ P(4,180,206,"weniger Wartung: kein Ölwechsel","green",{d:.6})],
+ info:{was:"Kosten pro 100 km = Verbrauch × Preis pro Einheit (kWh oder Liter).",
+ so:"Den eigenen Strompreis findest du auf der Stromrechnung (Arbeitspreis in Cent pro kWh).",
+ bed:"Wer überwiegend zuhause lädt, fährt meist deutlich günstiger als mit einem Benziner. Wer nur schnelllädt, spart wenig.",
+ tipp:"Alle Preise sind Beispiele – rechne mit deinen eigenen Zahlen. Mit einem Ladetarif sind öffentliche Säulen oft günstiger."}},
+{id:"k4",a:"alltag",title:"WLTP und Wirklichkeit",sub:"Die Prospekt-Reichweite",
+ steps:["Die Reichweite im Prospekt kommt aus dem WLTP-Test – einem genormten Prüfablauf auf dem Prüfstand.",
+ "Der WLTP-Zyklus dauert 30 Minuten und hat Stadt-, Land- und Autobahnanteile. Höchstgeschwindigkeit: rund 131 km/h.",
+ "Im Sommer bei gemischter Fahrt kommt man oft in die Nähe der WLTP-Angabe.",
+ "Im Winter oder bei viel Autobahn mit 130 km/h liegt die echte Reichweite oft 20 bis 35 % darunter.",
+ "Faustregel für die Planung: im Winter auf der Autobahn etwa WLTP × 0,7, im Sommer gemischt etwa WLTP × 0,9."],
+ els:[P(0,180,60,"WLTP = Prüfstand-Test","cyan",{e:1}),
+ Ln(1,20,100,340,100,"line",{e:4}),PATH(1,"M20,100 L35,80 L50,100 L65,76 L80,100 L95,82 L110,100 L130,62 L150,64 L165,100 L185,58 L215,54 L230,100 L250,42 L290,28 L310,42 L330,100","cyan",{w:2.5,e:4}),
+ T(1,65,116,"Stadt","mut",9,{e:4}),T(1,175,116,"Land","mut",9,{e:4}),T(1,290,116,"Autobahn","mut",9,{e:4}),T(1,224,20,"max. ≈ 131 km/h","cyan",9,{b:1,e:4}),
+ T(0,20,143,"WLTP","tx",9.5,{b:1,an:"start"}),HB(0,100,132,180,14,"cyan"),T(0,285,143,"805 km","tx",9.5,{b:1,m:1,an:"start"}),
+ T(2,20,171,"Sommer","tx",9.5,{b:1,an:"start"}),HB(2,100,160,162,14,"green"),T(2,267,171,"≈ 725 km","tx",9.5,{b:1,m:1,an:"start"}),
+ T(3,20,199,"Winter AB","tx",9.5,{b:1,an:"start"}),HB(3,100,188,125,14,"blue"),T(3,230,199,"≈ 560 km","tx",9.5,{b:1,m:1,an:"start"}),
+ P(4,180,62,"Planung: WLTP × 0,7 bis 0,9","gold")],
+ info:{was:"WLTP (Worldwide Harmonised Light Vehicles Test Procedure) ist das weltweit abgestimmte Prüfverfahren für Verbrauch und Reichweite.",
+ so:"Im Datenblatt steht z. B. „Reichweite bis zu 805 km (WLTP)“ – das „bis zu“ gilt für die sparsamste Ausstattung.",
+ bed:"WLTP eignet sich gut zum Vergleichen verschiedener Autos – für die Reiseplanung lieber mit Abschlag rechnen.",
+ tipp:"Beispiel BMW iX3: 805 km × 0,7 ≈ 560 km im Winter auf der Autobahn."}},
+{id:"k5",a:"alltag",title:"Steuer und Förderung 2026",sub:"Was der Staat dazugibt",
+ steps:["Der Staat fördert E-Autos auf zwei Wegen: mit weniger Steuern und mit einer Kaufprämie.",
+ "Kfz-Steuer: Reine E-Autos, die bis Ende 2030 erstmals zugelassen werden, sind bis zu 10 Jahre befreit – längstens bis 31.12.2035.",
+ "Seit 2026 gibt es wieder eine E-Auto-Prämie: 1.500 bis 6.000 €, je nach Einkommen, Kinderzahl und Fahrzeug. Reine E-Autos bekommen mindestens 3.000 €.",
+ "Bedingung: zu versteuerndes Haushaltseinkommen bis 80.000 € (pro Kind +5.000 €, für bis zu 2 Kinder). Das Auto muss mindestens 36 Monate behalten werden.",
+ "Den Antrag stellt man online beim BAFA – rückwirkend für Neuzulassungen seit 1. Januar 2026. Vorher immer die aktuellen Bedingungen prüfen!"],
+ els:[E(0,100,90,"🧾",34,{e:1}),E(0,260,90,"💶",34,{e:1}),T(0,100,134,"Steuer","mut",11,{b:1,e:1}),T(0,260,134,"Prämie","mut",11,{b:1,e:1}),
+ Ln(1,30,60,330,60,"line",{w:3}),C(1,40,60,5,"blue",1),T(1,40,46,"2026","mut",9,{b:1,m:1}),C(1,160,60,6,"gold",1),T(1,160,46,"Ende 2030","gold",9,{b:1,m:1}),C(1,310,60,6,"red",1),T(1,310,46,"31.12.2035","red",9,{b:1,m:1}),
+ HB(1,40,70,270,10,"green"),T(1,175,96,"steuerfrei (max. 10 Jahre)","green",10,{b:1}),
+ R(2,30,114,300,36,"panel2",1,{r:10,st:"gold"}),T(2,46,137,"Prämie","tx",11,{b:1,an:"start"}),T(2,314,137,"1.500 – 6.000 €","gold",13,{b:1,m:1,an:"end"}),
+ T(3,180,172,"Einkommen ≤ 80.000 € (+5.000 € je Kind)","tx",10,{b:1}),T(3,180,188,"mind. 36 Monate behalten","mut",9.5),
+ P(4,180,208,"Antrag online beim BAFA","blue")],
+ info:{was:"Zwei Vorteile für reine E-Autos: Befreiung von der Kfz-Steuer und – für kleine und mittlere Einkommen – eine Kaufprämie.",
+ so:"Die Prämie wird nicht beim Händler abgezogen, sondern nach dem Antrag vom Staat ausgezahlt. Auch Leasing kann gefördert werden.",
+ bed:"Zusammen mit niedrigeren Betriebskosten kann ein E-Auto über die Jahre günstiger sein als ein Verbrenner.",
+ tipp:"Förderbedingungen können sich ändern – vor dem Kauf auf den Seiten von BAFA und Bundesumweltministerium nachsehen. Stand dieser Lektion: November 2026."}},
+/* ===== UMWELT & ZUKUNFT ===== */
+{id:"u1",a:"zukunft",title:"Der CO₂-Rucksack",sub:"Herstellung und Fahren",
+ steps:["Die Herstellung eines E-Autos verursacht mehr CO₂ als bei einem Verbrenner – vor allem wegen des Akkus. Das nennt man CO₂-Rucksack.",
+ "Beim Fahren holt das E-Auto auf: Es stößt selbst nichts aus, und der Strom wird immer grüner.",
+ "Nach einigen zehntausend Kilometern ist der Rucksack ausgeglichen – je nach Strommix und Akkugröße.",
+ "Danach ist das E-Auto klar im Vorteil – mit Ökostrom oder eigener Solaranlage noch deutlich mehr.",
+ "Auch wichtig: Wie wird der Akku hergestellt? Immer mehr Hersteller nutzen dafür Ökostrom und recycelte Rohstoffe."],
+ els:[Ln(0,40,180,340,180,"mut"),Ln(0,40,30,40,180,"mut"),T(0,46,26,"CO₂","mut",9,{an:"start"}),T(0,340,194,"Kilometer →","mut",9,{an:"end"}),
+ B(0,46,130,16,50,"cyan"),B(0,66,155,16,25,"orange",{d:.2}),E(0,112,168,"🎒",20),
+ PATH(1,"M40,130 L340,75","cyan",{w:3}),PATH(1,"M40,155 L340,35","orange",{w:3,d:.3}),T(1,340,26,"Verbrenner","orange",9,{b:1,an:"end"}),T(1,340,94,"E-Auto","cyan",9,{b:1,an:"end"}),
+ C(2,155,109,6,"green",1),RING(2,155,109,18,"green"),P(2,155,152,"ausgeglichen","green"),
+ R(3,155,30,185,150,"green",.08),T(3,252,168,"Vorteil E-Auto","green",10,{b:1}),
+ P(4,190,14,"Fabrik mit Ökostrom ♻️","blue")],
+ info:{was:"Der CO₂-Rucksack ist der Mehrausstoß bei der Herstellung, vor allem durch die energieaufwendige Akkuproduktion.",
+ so:"In Ökobilanzen startet die E-Auto-Linie höher, steigt dann aber flacher an als die des Verbrenners.",
+ bed:"Über die ganze Lebensdauer schneiden E-Autos in den meisten Studien deutlich besser ab – je grüner der Strom, desto mehr.",
+ tipp:"Mit Solarstrom vom eigenen Dach wird der Rucksack besonders schnell abgetragen."}},
+{id:"u2",a:"zukunft",title:"Recycling und Batteriepass",sub:"Ein zweites Leben für den Akku",
+ steps:["Was passiert mit einem alten Akku? Er ist viel zu wertvoll zum Wegwerfen.",
+ "Second Life: Hat der Akku z. B. noch 70 % Kapazität, kann er jahrelang als stationärer Stromspeicher weiterarbeiten.",
+ "Recycling: Der Akku wird zerlegt und zerkleinert. Daraus entsteht „schwarze Masse“ mit Lithium, Nickel, Kobalt und Mangan.",
+ "Die EU schreibt Rückgewinnungsquoten vor – z. B. 50 % des Lithiums bis Ende 2027 und 80 % bis Ende 2031. Neue Akkus müssen ab 2031 einen Mindestanteil recycelter Stoffe enthalten.",
+ "Ab dem 18. Februar 2027 bekommt jeder neue E-Auto-Akku in der EU einen digitalen Batteriepass – per QR-Code mit Infos zu Herkunft, Material und Zustand."],
+ els:[C(0,180,42,18,"panel2",1,{st:"cyan"}),E(0,180,43,"🚗",18),T(0,204,46,"Auto","tx",10,{b:1,an:"start"}),
+ PATH(1,"M196,52 Q236,62 240,90","green",{w:2.5}),C(1,246,108,18,"panel2",1,{st:"green"}),E(1,246,109,"🏠",18),T(1,268,104,"Speicher","tx",10,{b:1,an:"start"}),T(1,268,118,"Second Life","mut",8.5,{an:"start"}),
+ PATH(2,"M240,126 Q236,160 198,170","gold",{w:2.5}),C(2,180,174,18,"panel2",1,{st:"gold"}),E(2,180,175,"♻️",18),T(2,204,178,"Recycling","tx",10,{b:1,an:"start"}),P(2,100,180,"Schwarze Masse","mut"),
+ PATH(3,"M162,170 Q124,160 120,126","violet",{w:2.5}),C(3,114,108,18,"panel2",1,{st:"violet"}),E(3,114,109,"🔋",18),T(3,92,104,"neuer","tx",10,{b:1,an:"end"}),T(3,92,118,"Akku","tx",10,{b:1,an:"end"}),
+ PATH(3,"M120,90 Q124,56 164,48","cyan",{w:2.5,d:.3}),P(3,296,30,"Li 80 % bis 2031","gold"),
+ P(4,180,208,"Batteriepass ab 18.02.2027","blue")],
+ info:{was:"Recycling gewinnt Rohstoffe aus alten Akkus zurück. Der Batteriepass dokumentiert das ganze Leben eines Akkus.",
+ so:"Auf neuen Akkus findest du ab 2027 einen QR-Code, der zum digitalen Batteriepass führt.",
+ bed:"Ein Kreislauf macht Europa unabhängiger von Rohstoff-Importen und senkt den CO₂-Rucksack neuer Akkus.",
+ tipp:"Alte E-Auto-Akkus werden schon heute als Großspeicher genutzt, z. B. an Ladeparks oder in Fabriken."}},
+{id:"u3",a:"zukunft",title:"Die Akkus der Zukunft",sub:"Festkörper, Natrium und mehr",
+ steps:["Die Akku-Technik entwickelt sich schnell weiter. Drei Trends sind besonders spannend.",
+ "Festkörperakku: Statt eines flüssigen Elektrolyts ein fester. Er verspricht mehr Reichweite, schnelleres Laden und mehr Sicherheit – ist aber noch nicht in der Großserie.",
+ "Natrium-Ionen-Akku: Natrium gibt es fast überall, wie im Kochsalz. Günstig und gut bei Kälte, aber weniger Energie pro Kilo – ideal für kleinere Autos.",
+ "Zellen ohne Module direkt im Auto verbauen (Cell to Pack, Cell to Body): weniger Teile, mehr Platz für Energie.",
+ "Das Ziel: mehr Reichweite, kürzere Ladezeiten, niedrigere Preise – und weniger kritische Rohstoffe."],
+ els:[T(0,180,104,"3 Trends","tx",15,{b:1,m:1,e:1}),
+ R(1,10,30,108,124,"violet",.1,{r:12,st:"violet"}),E(1,64,62,"🧱",26),T(1,64,98,"Festkörper","violet",11,{b:1}),T(1,64,118,"fester Elektrolyt","mut",8.5),T(1,64,132,"noch keine Serie","mut",8.5),
+ R(2,126,30,108,124,"gold",.1,{r:12,st:"gold"}),E(2,180,62,"🧂",26),T(2,180,98,"Natrium-Ionen","gold",11,{b:1}),T(2,180,118,"günstig, kältefest","mut",8.5),T(2,180,132,"weniger Energie/kg","mut",8.5),
+ R(3,242,30,108,124,"cyan",.1,{r:12,st:"cyan"}),E(3,296,62,"🧩",26),T(3,296,98,"Cell to Pack","cyan",11,{b:1}),T(3,296,118,"ohne Module","mut",8.5),T(3,296,132,"mehr Platz","mut",8.5),
+ T(4,180,186,"↑ Reichweite · ↓ Ladezeit · ↓ Preis","green",11,{b:1})],
+ info:{was:"Neue Akku-Generationen sollen mehr Energie speichern, schneller laden, günstiger und sicherer sein.",
+ so:"In Nachrichten liest du Begriffe wie „Solid State“ (Festkörper), „Na-Ion“ (Natrium) oder „Cell to Body“.",
+ bed:"Bessere Akkus machen E-Autos günstiger und alltagstauglicher – das ist der Schlüssel für die Elektromobilität.",
+ tipp:"Vorsicht bei Schlagzeilen: Zwischen Labor-Durchbruch und Serienauto liegen oft viele Jahre."}},
+{id:"u4",a:"zukunft",title:"Die BMW Neue Klasse",sub:"800 Volt – mit Teilen aus Landshut",
+ steps:["2025 hat BMW eine ganz neue Generation von Elektroautos gestartet: die Neue Klasse. Erstes Modell ist der BMW iX3.",
+ "Herz ist die sechste Generation des E-Antriebs („Gen6“) – komplett auf 800 Volt ausgelegt, mit neuen Rundzellen und 20 % mehr Energiedichte.",
+ "Laden mit bis zu 400 kW: In 10 Minuten kommen bis zu 372 km Reichweite (WLTP) dazu, von 10 auf 80 % geht es in 21 Minuten.",
+ "Reichweite: bis zu 805 km nach WLTP. Der Akku ist Teil der Karosserie und macht sie steifer.",
+ "Ein Stück Niederbayern steckt drin: Das Aluminium-Gehäuse des Gen6-E-Antriebs wird in der Gießerei des BMW Werks Landshut gegossen und im Werk Steyr (Österreich) zum Antrieb montiert."],
+ els:[CAR(0,80,150,1,"blue"),P(0,180,22,"BMW iX3 · Neue Klasse","blue",{e:1}),
+ ...Array.from({length:8},(_,i)=>C(1,147+i*9.5,120,4,"violet",1,{d:.04*i})),P(1,180,22,"Gen6 · 800 Volt","violet",{e:2}),
+ R(2,14,70,26,60,"red",.2,{r:6,st:"red"}),T(2,27,104,"DC","red",9,{b:1}),FL(2,[[40,100],[92,108]],"red",{n:4,dur:.9}),P(2,180,22,"400 kW · 10 min = 372 km","red",{e:3}),
+ HB(3,40,178,280,12,"green"),T(3,180,206,"bis 805 km (WLTP)","green",11,{b:1}),P(3,180,22,"Akku = Teil der Karosserie","cyan",{e:4}),
+ R(4,223,98,24,16,"gold",.9,{r:4}),A(4,200,34,228,94,"gold"),P(4,180,22,"Antriebsgehäuse aus Landshut","gold")],
+ info:{was:"Die Neue Klasse ist BMWs neue Elektro-Plattform mit Gen6-Antrieb, 800-Volt-Technik und Rundzellen-Akku.",
+ so:"Der iX3 war das erste Modell (gebaut im neuen Werk Debrecen in Ungarn), weitere Baureihen wie ein elektrischer 3er folgen.",
+ bed:"Mehr Reichweite und kürzere Ladezeiten machen E-Autos langstreckentauglich – ein großer Schritt für BMW.",
+ tipp:"Das Gehäuse entsteht im Injector-Casting-Verfahren in Landshut. Gussteile wie dieses werden auch per Computertomographie auf innere Fehler geprüft."}},
+{id:"u5",a:"zukunft",title:"Sicherheit beim Hochvolt",sub:"400 bis 800 Volt – gut geschützt",
+ steps:["Ein E-Auto arbeitet mit Hochvolt – 400 oder 800 Volt. Das klingt gefährlich, ist aber gut abgesichert.",
+ "Alle Hochvolt-Leitungen sind orange markiert. Werkstätten brauchen für Arbeiten daran eine spezielle Ausbildung.",
+ "Bei einem Unfall trennt das Auto den Akku blitzschnell vom übrigen Bordnetz ab.",
+ "Der Akku sitzt geschützt in einem stabilen Gehäuse im Unterboden. Der tiefe Schwerpunkt macht E-Autos zudem kippstabil.",
+ "Brände: Untersuchungen zeigen, dass E-Autos nicht häufiger brennen als Verbrenner. Für die Feuerwehr gibt es Rettungskarten mit allen Infos zum Modell."],
+ els:[Ln(0,0,175,360,175,"line",{w:2}),CAR(0,80,175,1,"cyan"),R(0,145,137,70,12,"green",1,{r:4}),P(0,180,24,"400 / 800 Volt","gold",{e:1}),
+ PATH(1,"M215,143 L235,143 L235,128","orange",{w:4}),PATH(1,"M145,143 L118,143 L110,124","orange",{w:4,d:.2}),P(1,180,24,"Hochvolt = Orange","orange",{e:2}),
+ E(2,30,140,"💥",28),Ln(2,124,134,136,152,"red",{w:3}),Ln(2,136,134,124,152,"red",{w:3}),P(2,180,24,"Akku wird getrennt","red",{e:3}),
+ R(3,140,133,80,20,"blue",0,{r:5,st:"blue"}),P(3,180,202,"stabiles Gehäuse · tiefer Schwerpunkt","blue"),
+ E(4,320,60,"🚒",26),P(4,180,24,"Rettungskarte für die Feuerwehr","green")],
+ info:{was:"Hochvolt-Systeme in E-Autos sind mehrfach abgesichert: Isolierung, Überwachung, automatische Abschaltung.",
+ so:"Orange Kabel und Warnaufkleber mit Blitzsymbol zeigen Hochvolt-Bauteile an.",
+ bed:"Im Alltag ist ein E-Auto so sicher wie jedes andere Auto – Laden im Regen und Waschanlage sind kein Problem.",
+ tipp:"Nie selbst an orangefarbenen Leitungen arbeiten. Das dürfen nur geschulte Fachkräfte."}}
+];
+
+/* ---------- Quiz ---------- */
+const Q=[
+ {q:"Wofür steht BEV?",a:["Battery Electric Vehicle – reines E-Auto","Benzin-Elektro-Verbund","Bordnetz-Energie-Verteiler","Basic Electric Van"],l:"g1",ex:"BEV = batterieelektrisches Fahrzeug, also ein reines E-Auto."},
+ {q:"Was ist hier zu sehen?",img:"g1",a:["Ein E-Auto: Akku im Boden, E-Motor, kein Auspuff","Ein Verbrenner mit Tank","Eine Ladesäule von innen","Ein Hybrid-Getriebe"],l:"g1",ex:"Akku im Unterboden, E-Motor an der Achse, kein Auspuff – typisch E-Auto."},
+ {q:"Welches Auto tankt Wasserstoff?",a:["FCEV","PHEV","HEV","BEV"],l:"g2",ex:"FCEV = Brennstoffzellenauto: Aus Wasserstoff wird an Bord Strom."},
+ {q:"Was unterscheidet einen Plug-in-Hybrid (PHEV) vom Vollhybrid (HEV)?",a:["Er kann an der Steckdose geladen werden","Er hat keinen Verbrenner","Er hat keinen Akku","Er fährt nur mit Wasserstoff"],l:"g2",ex:"„Plug-in“ heißt einstecken: Der PHEV hat eine Ladebuchse, der HEV nicht."},
+ {q:"Was versorgt im E-Auto Licht, Radio und Steuergeräte?",a:["Eine 12-Volt-Batterie","Der Wechselrichter","Die Ladebuchse","Der Bremskraftverstärker"],l:"g3",ex:"Wie beim Verbrenner gibt es eine kleine 12-Volt-Batterie für das Bordnetz."},
+ {q:"Was ist hier zu sehen?",img:"g3",a:["Der Aufbau eines E-Autos","Ein Stromnetz","Ein Motorrad","Ein Tankwagen"],l:"g3",ex:"Akku, E-Motor mit Inverter, Ladebuchse und 12-V-Batterie."},
+ {q:"Rechne: 400 V × 250 A = ?",a:["100 kW","10 kW","650 kW","1.000 kW"],l:"g4",ex:"400 × 250 = 100.000 W = 100 kW."},
+ {q:"Was misst man in kWh?",a:["Energie, z. B. die Akkugröße","Leistung","Spannung","Geschwindigkeit"],l:"g4",ex:"Kilowattstunden sind Energie: Leistung mal Zeit."},
+ {q:"Rechne: 50 kW Leistung, 2 Stunden lang. Wie viel Energie ist das?",a:["100 kWh","25 kWh","52 kWh","50 kWh"],l:"g4",ex:"50 kW × 2 h = 100 kWh."},
+ {q:"Welches Elektroauto fuhr 1899 als erstes Auto über 100 km/h?",a:["La Jamais Contente","Lohner-Porsche","Tesla Roadster","BMW i3"],l:"g5",ex:"„La Jamais Contente“ knackte 1899 die 100-km/h-Marke."},
+ {q:"Wann kam der BMW i3 auf den Markt?",a:["2013","2008","1999","2020"],l:"g5",ex:"Der BMW i3 startete 2013."},
+ {q:"Was ist hier zu sehen?",img:"b1",a:["Zelle, Modul und Batteriepaket","Ein Stromnetz","Solarzellen","Ein Wechselrichter"],l:"b1",ex:"Von der einzelnen Zelle über das Modul zum Pack – und Cell to Pack ohne Module."},
+ {q:"Was bedeutet „Cell to Pack“?",a:["Zellen sitzen ohne Module direkt im Akkupaket","Jede Zelle hat einen eigenen Stecker","Der Akku wird in Paketen geliefert","Zellen werden einzeln geladen"],l:"b1",ex:"Ohne Module passt mehr Energie auf denselben Platz."},
+ {q:"Wohin wandern die Lithium-Ionen beim Laden?",a:["Zur Anode","Zur Kathode","Ins Kabel","Aus dem Akku heraus"],l:"b2",ex:"Beim Laden werden die Li⁺-Ionen in die Anode (Graphit) eingelagert."},
+ {q:"Was fließt beim Entladen außen durch das Kabel zum Motor?",a:["Elektronen","Lithium-Ionen","Wasser","Kühlmittel"],l:"b2",ex:"Innen wandern Ionen, außen fließen Elektronen – das ist der Strom."},
+ {q:"Welche Zellform nutzt BMW in der Neuen Klasse?",a:["Rundzellen","Pouch-Zellen","Prismatische Zellen","Knopfzellen"],l:"b3",ex:"BMW setzt in der Gen6 auf Rundzellen mit 46 mm Durchmesser."},
+ {q:"Was ist hier zu sehen?",img:"b3",a:["Rundzelle, prismatische Zelle und Pouch-Zelle","Drei Getränkedosen","Drei Elektromotoren","Drei Ladestecker"],l:"b3",ex:"Die drei Bauformen von Batteriezellen."},
+ {q:"Welche Zellchemie kommt ohne Nickel und Kobalt aus?",a:["LFP","NMC","NCA","Nickel-Metallhydrid"],l:"b4",ex:"LFP = Lithium-Eisenphosphat – günstig und langlebig."},
+ {q:"Was ist ein Vorteil von NMC-Akkus?",a:["Hohe Energiedichte","Sie sind am billigsten","Sie enthalten kein Lithium","Sie brauchen keine Kühlung"],l:"b4",ex:"NMC speichert viel Energie auf wenig Platz – gut für große Reichweiten."},
+ {q:"Was macht das BMS?",a:["Es überwacht Spannung und Temperatur der Zellen","Es steuert das Radio","Es lenkt das Auto","Es pumpt die Reifen auf"],l:"b5",ex:"Das Batteriemanagementsystem schützt und überwacht den Akku."},
+ {q:"Was bringt Vorkonditionieren vor dem Schnellladen?",a:["Der Akku hat die richtige Temperatur und lädt schneller","Die Reifen werden warm","Die Scheiben tauen ab","Das Auto wird leiser"],l:"b5",ex:"Ein warmer Akku nimmt mehr Ladeleistung auf."},
+ {q:"Wie lange gilt die Akku-Garantie bei den meisten Herstellern?",a:["8 Jahre oder 160.000 km","2 Jahre","20 Jahre","50.000 km"],l:"b6",ex:"Üblich sind 8 Jahre oder 160.000 km, meist auf mindestens 70 % Kapazität."},
+ {q:"Was ist hier zu sehen?",img:"b6",a:["Die Alterung eines Akkus über die Kilometer","Eine Ladekurve","Der Strompreis","Ein Drehmomentverlauf"],l:"b6",ex:"Der SoH sinkt langsam – die Garantie greift unter 70 %."},
+ {q:"Wie heißt der feste, äußere Teil eines E-Motors?",a:["Stator","Rotor","Inverter","Separator"],l:"m1",ex:"Stator = steht fest, Rotor = rotiert."},
+ {q:"Was ist hier zu sehen?",img:"m1",a:["Ein E-Motor mit Stator, Spulen und Rotor","Ein Lenkrad","Ein Akku-Modul","Eine Ladebuchse"],l:"m1",ex:"Außen die Spulen im Stator, innen der Rotor mit Nord- und Südpol."},
+ {q:"Welche Motorart braucht keine seltenen Erden und wird von BMW eingesetzt?",a:["Stromerregte Synchronmaschine","Permanenterregte Synchronmaschine","Dieselmotor","Wankelmotor"],l:"m2",ex:"Bei der SSM wird der Rotor über Strom statt über Dauermagnete magnetisiert."},
+ {q:"Was macht der Wechselrichter?",a:["Er wandelt Gleichstrom aus dem Akku in Drehstrom für den Motor","Er wechselt die Reifen","Er lädt nur die 12-V-Batterie","Er schaltet die Gänge"],l:"m3",ex:"Der Inverter formt DC in Drehstrom – und beim Bremsen zurück."},
+ {q:"Was bestimmt beim E-Motor die Drehzahl?",a:["Die Frequenz des Drehstroms","Die Farbe der Kabel","Die Akkugröße","Der Reifendruck"],l:"m3",ex:"Je höher die Frequenz, desto schneller kreist das Drehfeld."},
+ {q:"Was ist Rekuperation?",a:["Bremsenergie wird in Strom zurückverwandelt","Der Akku wird gekühlt","Das Auto lädt über Solar","Ein Reifenwechsel"],l:"m4",ex:"Der Motor arbeitet als Generator und lädt den Akku beim Verzögern."},
+ {q:"Was heißt „One-Pedal-Driving“?",a:["Fahren und Bremsen fast nur mit dem Fahrpedal","Ein Pedal für die Kupplung","Ein Fahrrad-Modus","Nur rückwärts fahren"],l:"m4",ex:"Fuß vom Pedal = starke Rekuperation = das Auto bremst."},
+ {q:"Warum braucht ein E-Auto meist nur einen Gang?",a:["Volles Drehmoment ab null und großer Drehzahlbereich","Gänge sind verboten","Es fährt nur langsam","Der Akku ist zu schwer"],l:"m5",ex:"Der E-Motor arbeitet von 0 bis zu sehr hohen Drehzahlen effizient."},
+ {q:"Was ist hier zu sehen?",img:"m5",a:["Drehmoment von E-Motor und Verbrenner","Die Ladekurve","Der CO₂-Ausstoß","Die Strompreise"],l:"m5",ex:"Der E-Motor hat sein Drehmoment sofort, der Verbrenner erst später."},
+ {q:"Wie viel der Energie kommt beim E-Auto etwa an den Rädern an?",a:["80–90 %","25–30 %","50 %","100 %"],l:"m6",ex:"E-Antriebe haben einen sehr hohen Wirkungsgrad."},
+ {q:"Rechne: In 7 l Benzin stecken rund 62 kWh. Ein E-Auto braucht 16 kWh pro 100 km. Wie viel mehr Energie steckt im Benzin?",a:["fast 4-mal so viel","doppelt so viel","gleich viel","10-mal so viel"],l:"m6",ex:"62 ÷ 16 ≈ 3,9 – also fast viermal so viel."},
+ {q:"Was macht der Bordlader?",a:["Er wandelt Wechselstrom in Gleichstrom für den Akku","Er misst den Reifendruck","Er speichert Musik","Er kühlt den Motor"],l:"l1",ex:"Beim AC-Laden wandelt der Bordlader im Auto den Strom um."},
+ {q:"Wo lädt man mit Gleichstrom (DC)?",a:["An der Schnellladesäule","An der Haushaltssteckdose","An der normalen Wallbox","Direkt am Solarmodul"],l:"l1",ex:"DC-Schnelllader wandeln selbst um und laden direkt in den Akku."},
+ {q:"Welcher Stecker wird in Europa zum Schnellladen mit DC genutzt?",a:["CCS (Combo 2)","Typ 2","Schuko","USB-C"],l:"l2",ex:"CCS = Typ 2 plus zwei dicke DC-Kontakte."},
+ {q:"Was ist hier zu sehen?",img:"l2",a:["Die Ladestecker Typ 2 und CCS","Steckdosen im Haus","Ein Lautsprecher","Ein Tankdeckel"],l:"l2",ex:"Links Typ 2 für AC, rechts CCS für DC."},
+ {q:"Wie schnell lädt man an der Schuko-Steckdose?",a:["Nur langsam, etwa 2,3 kW","Mit 150 kW","Gar nicht","Mit 22 kW"],l:"l2",ex:"Schuko ist nur für Notladen gedacht – etwa 2,3 kW."},
+ {q:"Was gilt für eine Wallbox mit 22 kW?",a:["Der Netzbetreiber muss sie genehmigen","Sie ist verboten","Man braucht nichts","Nur das Finanzamt muss Bescheid wissen"],l:"l3",ex:"Bis 11 kW anmelden, über 11 kW genehmigen lassen."},
+ {q:"Wer darf eine Wallbox anschließen?",a:["Ein Elektriker","Jeder selbst","Der Autohändler","Der Schornsteinfeger"],l:"l3",ex:"Nur eine Elektrofachkraft darf die Wallbox anschließen."},
+ {q:"Warum lädt man auf Reisen meist nur bis etwa 80 %?",a:["Darüber wird das Laden sehr langsam","Ab 80 % wird es gefährlich","Ab 80 % ist Strom kostenlos","Weil der Stecker sonst klemmt"],l:"l4",ex:"Die Ladekurve fällt ab etwa 80 % stark ab."},
+ {q:"Was ist hier zu sehen?",img:"l4",a:["Die Ladekurve am Schnelllader","Die Akku-Alterung","Der Verbrauch","Ein Höhenprofil"],l:"l4",ex:"Ladeleistung in kW abhängig vom Ladestand."},
+ {q:"Rechne: 55 kWh sollen rein, die Wallbox lädt mit 11 kW. Wie lange dauert es ohne Verluste?",a:["5 Stunden","11 Stunden","2 Stunden","55 Minuten"],l:"l5",ex:"55 ÷ 11 = 5 Stunden."},
+ {q:"Rechne: 60 kWh mit durchschnittlich 200 kW. Wie viele Minuten?",a:["18 Minuten","30 Minuten","12 Minuten","60 Minuten"],l:"l5",ex:"60 ÷ 200 = 0,3 h = 18 Minuten."},
+ {q:"Wofür steht V2H?",a:["Vehicle to Home – das Auto versorgt das Haus","Volt to Hydrogen","Video to Handy","Vehicle to Highway"],l:"l6",ex:"Bei V2H liefert der Autoakku Strom ins eigene Haus."},
+ {q:"Rechne: Akku 75 kWh, Verbrauch 15 kWh/100 km. Wie weit kommt man?",a:["500 km","750 km","225 km","1.125 km"],l:"k1",ex:"75 ÷ 15 × 100 = 500 km."},
+ {q:"Warum sinkt die Reichweite im Winter?",a:["Kalter Akku und Heizen kosten Energie","Weil die Straßen länger sind","Weil Strom im Winter schwächer ist","Wegen der Winterzeit"],l:"k2",ex:"Im Winter oft 20 bis 30 % weniger Reichweite."},
+ {q:"Rechne: Wie viel mehr Luftwiderstand hat man bei 130 statt 100 km/h? (1,3 × 1,3 = ?)",a:["etwa 70 % mehr","30 % mehr","doppelt so viel","gleich viel"],l:"k2",ex:"1,3² = 1,69 – also fast 70 % mehr."},
+ {q:"Rechne: 18 kWh × 0,35 € – was kosten 100 km?",a:["6,30 €","3,50 €","18,35 €","12,60 €"],l:"k3",ex:"18 × 0,35 = 6,30 €."},
+ {q:"Was kosten 100 km im Benziner bei 7 l und 1,75 € pro Liter?",a:["12,25 €","8,75 €","17,50 €","10,25 €"],l:"k3",ex:"7 × 1,75 = 12,25 €."},
+ {q:"Wie lange dauert der WLTP-Testzyklus?",a:["30 Minuten","3 Stunden","10 Minuten","einen ganzen Tag"],l:"k4",ex:"Der WLTP-Zyklus dauert 30 Minuten."},
+ {q:"Rechne: WLTP 600 km × 0,7 (Winter, Autobahn) = ?",a:["420 km","300 km","530 km","700 km"],l:"k4",ex:"600 × 0,7 = 420 km."},
+ {q:"Bis wann muss ein reines E-Auto erstmals zugelassen sein, um noch von der Kfz-Steuer befreit zu werden?",a:["Ende 2030","Ende 2025","Ende 2040","Es gibt keine Befreiung"],l:"k5",ex:"Erstzulassung bis 31.12.2030, steuerfrei längstens bis 31.12.2035."},
+ {q:"Wie hoch ist die E-Auto-Prämie 2026?",a:["1.500 bis 6.000 €","9.000 €","500 €","20.000 €"],l:"k5",ex:"Je nach Einkommen, Kindern und Fahrzeug 1.500 bis 6.000 €."},
+ {q:"Wo beantragt man die E-Auto-Prämie 2026?",a:["Online beim BAFA","An der Kasse im Autohaus","Beim TÜV","Bei der Gemeinde"],l:"k5",ex:"Der Antrag läuft online über das BAFA."},
+ {q:"Was ist der „CO₂-Rucksack“?",a:["Mehr CO₂ bei der Herstellung, vor allem durch den Akku","Ein Rucksack zum Laden","Abgase beim Fahren","Ein Filter im Auspuff"],l:"u1",ex:"Der Rucksack wird beim Fahren nach und nach abgetragen."},
+ {q:"Was ist hier zu sehen?",img:"u1",a:["CO₂ über die Kilometer: E-Auto gegen Verbrenner","Die Ladekurve","Ein Verkehrsstau","Der Strompreis"],l:"u1",ex:"Das E-Auto startet höher, steigt aber flacher an – und überholt den Verbrenner."},
+ {q:"Was ist „Second Life“ bei Akkus?",a:["Weiternutzung als stationärer Stromspeicher","Ein Computerspiel","Ein zweiter Motor","Ein Ersatzreifen"],l:"u2",ex:"Ältere Autoakkus arbeiten als Speicher weiter."},
+ {q:"Ab wann gibt es den digitalen Batteriepass in der EU?",a:["18. Februar 2027","1. Januar 2024","2040","Den gibt es nicht"],l:"u2",ex:"Ab 18.02.2027 für neue E-Auto-Akkus in der EU."},
+ {q:"Was ist das Besondere am Festkörperakku?",a:["Fester statt flüssiger Elektrolyt","Er ist aus Holz","Er braucht keinen Strom","Er ist immer rund"],l:"u3",ex:"Der feste Elektrolyt soll mehr Energie und Sicherheit bringen."},
+ {q:"Natrium kennt man vor allem aus …",a:["Kochsalz","Zucker","Sand","Kaffee"],l:"u3",ex:"Kochsalz ist Natriumchlorid – Natrium gibt es fast überall."},
+ {q:"Mit welcher Systemspannung arbeitet die BMW Neue Klasse?",a:["800 Volt","12 Volt","230 Volt","48 Volt"],l:"u4",ex:"Gen6 ist komplett auf 800 Volt ausgelegt."},
+ {q:"Wo wird das Aluminium-Gehäuse des Gen6-E-Antriebs gegossen?",a:["Im BMW Werk Landshut","In Shanghai","In München","In Leipzig"],l:"u4",ex:"Gegossen in Landshut, montiert in Steyr."},
+ {q:"Rechne: 400 kW Ladeleistung, 10 Minuten lang. Wie viele kWh sind das höchstens?",a:["etwa 67 kWh","40 kWh","400 kWh","4.000 kWh"],l:"u4",ex:"10 Minuten = 1/6 Stunde: 400 ÷ 6 ≈ 67 kWh."},
+ {q:"Welche Farbe haben Hochvolt-Leitungen im E-Auto?",a:["Orange","Grün","Blau","Schwarz"],l:"u5",ex:"Orange = Hochvolt. Nur Fachleute dürfen daran arbeiten."},
+ {q:"Was passiert bei einem Unfall mit dem Hochvolt-Akku?",a:["Er wird automatisch vom Bordnetz getrennt","Er wird lauter","Er lädt sich auf","Nichts"],l:"u5",ex:"Das Hochvolt-System schaltet sich bei einem Crash blitzschnell ab."}
+];
+
+/* ---------- Hilfen ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const col=c=>!c?"var(--tx)":(c[0]==="#"?c:`var(--${c})`);
+const clamp=v=>v<0?0:v>1?1:v;
+const ease=p=>1-Math.pow(1-p,3);
+const area=id=>AREAS.find(a=>a.id===id);
+const seen=()=>store.get("seen",{});
+function markSeen(id){const s=seen();if(!s[id]){s[id]=1;store.set("seen",s)}}
+function go(h){if(location.hash===h)route();else location.hash=h}
+
+/* ---------- Renderer ---------- */
+function along(pts,f){let segs=[],tot=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);segs.push(l);tot+=l}
+ let d=f*tot;for(let i=0;i<segs.length;i++){if(d<=segs[i]||i===segs.length-1){const k=segs[i]?Math.min(1,d/segs[i]):0;const a=pts[i],b=pts[i+1];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}d-=segs[i]}return[pts[0][0],pts[0][1]]}
+function pillW(t){return t.length*6.1+18}
+function drawMot(e,P1,op,t){const r=e.r,x=e.x,y=e.y;let o="";
+ const coil=(k,fill,stroke)=>`<g transform="translate(${x} ${y}) rotate(${k*60})"><rect x="${-r*.15}" y="${-r*.93}" width="${r*.3}" height="${r*.24}" rx="3" style="fill:${fill};stroke:${stroke||"none"};stroke-width:2"/></g>`;
+ if(e.part==="stator"){o=`<circle cx="${x}" cy="${y}" r="${r*.84}" style="fill:none;stroke:var(--blue);stroke-width:${r*.2};stroke-opacity:.35"/><circle cx="${x}" cy="${y}" r="${r}" style="fill:none;stroke:var(--blue);stroke-width:2"/><circle cx="${x}" cy="${y}" r="${r*.64}" style="fill:none;stroke:var(--line);stroke-width:1.5"/>`}
+ else if(e.part==="coils"){for(let k=0;k<6;k++)o+=coil(k,"var(--gold)")}
+ else if(e.part==="field"){const a=(t*e.sp)%1,idx=Math.floor(a*6+.5)%6;o+=coil(idx,"var(--cyan)","var(--white)")+coil((idx+3)%6,"var(--cyan)","var(--white)");
+  const ang=idx*60;o+=`<g transform="translate(${x} ${y}) rotate(${ang})"><circle cx="0" cy="${-r*.8}" r="${r*.2}" style="fill:var(--cyan);fill-opacity:.25"/><circle cx="0" cy="${r*.8}" r="${r*.2}" style="fill:var(--cyan);fill-opacity:.25"/></g>`}
+ else if(e.part==="rotor"){const rr=r*.5,ang=(t*e.sp*360)-(e.sp?20:0);
+  o=`<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M${-rr},0 A${rr},${rr} 0 0 1 ${rr},0 Z" style="fill:var(--red)"/><path d="M${rr},0 A${rr},${rr} 0 0 1 ${-rr},0 Z" style="fill:var(--blue)"/><text x="0" y="${-rr*.38}" text-anchor="middle" style="fill:#fff;font-size:${rr*.45}px;font-weight:800">N</text><text x="0" y="${rr*.62}" text-anchor="middle" style="fill:#fff;font-size:${rr*.45}px;font-weight:800">S</text><circle r="${rr*.18}" style="fill:var(--panel2);stroke:var(--mut)"/></g>`}
+ return `<g opacity="${P1*op}">${o}</g>`}
+function drawEl(e,p,lt,op,t){
+ const c=col(e.c),o=(e.o==null?1:e.o),st=e.st?`;stroke:${col(e.st)};stroke-width:1.5`:"";const P1=ease(p);
+ switch(e.t){
+ case"rect":{let ob=P1*op;if(e.bl)ob*=(Math.floor((lt+(e.ph||0))/e.bl)%2)?1:.2;return `<rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="${e.r||0}" style="fill:${c};fill-opacity:${o}${st}" opacity="${ob}"/>`}
+ case"bar":{const h=e.h*P1;return `<rect x="${e.x}" y="${e.y+e.h-h}" width="${e.w}" height="${h}" rx="4" style="fill:${c}" opacity="${op}"/>`}
+ case"hbar":return `<rect x="${e.x}" y="${e.y}" width="${Math.max(0,e.w*P1)}" height="${e.h}" rx="4" style="fill:${c}" opacity="${op}"/><rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="4" style="fill:none;stroke:${c};stroke-opacity:.25" opacity="${op}"/>`;
+ case"circ":return `<circle cx="${e.x}" cy="${e.y}" r="${e.r*(.6+.4*P1)}" style="fill:${c};fill-opacity:${o}${st}" opacity="${P1*op}"/>`;
+ case"line":{const x2=e.x1+(e.x2-e.x1)*P1,y2=e.y1+(e.y2-e.y1)*P1;return `<line x1="${e.x1}" y1="${e.y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:${e.w||2};stroke-linecap:round${e.dash?`;stroke-dasharray:${e.dash}`:""}" opacity="${op}"/>`}
+ case"arrow":{const x2=e.x1+(e.x2-e.x1)*P1,y2=e.y1+(e.y2-e.y1)*P1,a=Math.atan2(e.y2-e.y1,e.x2-e.x1),h=8;
+  return `<g opacity="${op}"><line x1="${e.x1}" y1="${e.y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:2.5;stroke-linecap:round"/><polygon points="${x2},${y2} ${x2-h*Math.cos(a-.5)},${y2-h*Math.sin(a-.5)} ${x2-h*Math.cos(a+.5)},${y2-h*Math.sin(a+.5)}" style="fill:${c}"/></g>`}
+ case"path":return `<path d="${e.pd}" pathLength="1" style="fill:none;stroke:${c};stroke-width:${e.w||2};stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:${1-P1}" opacity="${op}"/>`;
+ case"poly":return `<polygon points="${e.pts}" style="fill:${c};fill-opacity:${o}${st}" opacity="${P1*op}"/>`;
+ case"txt":return `<text x="${e.x}" y="${e.y}" text-anchor="${e.an||"middle"}" style="fill:${c};font-size:${e.size||10}px;font-weight:${e.b?700:500}${e.m?";font-family:ui-monospace,Consolas,monospace":""}" opacity="${P1*op}">${esc(e.txt)}</text>`;
+ case"emo":return `<text x="${e.x}" y="${e.y}" text-anchor="middle" dominant-baseline="middle" style="font-size:${e.size||16}px" opacity="${P1*op}" transform="translate(${e.x} ${e.y}) scale(${.5+.5*P1}) translate(${-e.x} ${-e.y})">${e.txt}</text>`;
+ case"pill":{const w=pillW(e.txt),s=.7+.3*P1;return `<g opacity="${P1*op}" transform="translate(${e.x} ${e.y}) scale(${s})"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10" style="fill:${c}"/><text x="0" y="3.8" text-anchor="middle" style="fill:#fff;font-size:10.5px;font-weight:700">${esc(e.txt)}</text></g>`}
+ case"ring":{const k=(lt%1.6)/1.6;return `<circle cx="${e.x}" cy="${e.y}" r="${e.r*(.4+.6*k)}" style="fill:none;stroke:${c};stroke-width:2" opacity="${(1-k)*op*P1}"/>`}
+ case"flow":{const n=e.n||5,du=e.dur||2;let l2=lt-(e.lag||0);if(l2<0)return"";let s="";for(let i=0;i<n;i++){const f=((l2/du)+i/n)%1;const[x,y]=along(e.pts,f);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${e.r||3}" style="fill:${c}"/>`}return `<g opacity="${P1*op}">${s}</g>`}
+ case"raw":return `<g opacity="${P1*op}">${e.svg}</g>`;
+ case"spin":{const a=lt*(e.sp==null?1:e.sp)*360;return `<g opacity="${P1*op}" transform="translate(${e.x} ${e.y}) rotate(${a})"><circle r="${e.r}" style="fill:var(--panel2);stroke:${c};stroke-width:2"/><line x1="${-e.r*.8}" y1="0" x2="${e.r*.8}" y2="0" style="stroke:${c};stroke-width:2"/><line x1="0" y1="${-e.r*.8}" x2="0" y2="${e.r*.8}" style="stroke:${c};stroke-width:2"/><circle r="${e.r*.25}" style="fill:${c}"/></g>`}
+ case"bat":{const fw=(e.w-8)*e.lv*P1;return `<g opacity="${op}"><rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="5" style="fill:var(--panel2);stroke:${c};stroke-width:2"/><rect x="${e.x+e.w}" y="${e.y+e.h*.3}" width="4" height="${e.h*.4}" rx="1.5" style="fill:${c}"/><rect x="${e.x+4}" y="${e.y+4}" width="${fw}" height="${e.h-8}" rx="3" style="fill:${c}"/></g>`}
+ case"mot":return drawMot(e,P1,op,t);
+ }return""}
+function renderScene(els,t){let out="";for(const e of els){const start=e.s*D+(e.d||0);if(t<start)continue;const lt=t-start;const p=clamp(lt/.7);
+ let op=1;if(e.e!=null){const et=e.e*D;if(t>=et)op=clamp(1-(t-et)/.4);if(op<=0)continue}
+ out+=drawEl(e,p,lt,op,t)}return out}
+function svgWrap(inner){return `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`}
+
+/* ---------- Player ---------- */
+let player=null;
+function stopPlayer(){if(player){cancelAnimationFrame(player.raf);player=null}}
+function startPlayer(les){stopPlayer();const n=les.steps.length,total=n*D;
+ const pl={les,t:0,playing:true,speed:store.get("speed",1),last:performance.now(),step:-1,total,raf:0};player=pl;
+ const svg=$("#svg"),rng=$("#rng"),pbtn=$("#pp");
+ function setStep(i){if(i===pl.step)return;pl.step=i;$("#sk").textContent=`SCHRITT ${i+1} / ${n}`;$("#st").textContent=les.steps[i];
+  document.querySelectorAll(".steps button").forEach((b,k)=>{b.classList.toggle("on",k===i);b.classList.toggle("done",k<i)})}
+ function frame(now){if(player!==pl)return;const dt=Math.min(.1,(now-pl.last)/1000);pl.last=now;
+  if(pl.playing){pl.t+=dt*pl.speed;if(pl.t>=total){pl.t=total;pl.playing=false;pbtn.textContent="▶"}}
+  const sh=Math.min(pl.t,total-.001);svg.innerHTML=renderScene(les.els,pl.t);rng.value=Math.round(sh/total*1000);
+  setStep(Math.min(n-1,Math.floor(sh/D)));pl.raf=requestAnimationFrame(frame)}
+ pbtn.onclick=()=>{if(pl.t>=total)pl.t=0;pl.playing=!pl.playing;pbtn.textContent=pl.playing?"❚❚":"▶"};
+ $("#rs").onclick=()=>{pl.t=0;pl.playing=true;pbtn.textContent="❚❚"};
+ rng.oninput=()=>{pl.t=rng.value/1000*total;};
+ document.querySelectorAll(".speeds .pbtn").forEach(b=>{b.classList.toggle("on",+b.dataset.s===pl.speed);b.onclick=()=>{pl.speed=+b.dataset.s;store.set("speed",pl.speed);document.querySelectorAll(".speeds .pbtn").forEach(x=>x.classList.toggle("on",x===b))}});
+ document.querySelectorAll(".steps button").forEach((b,k)=>b.onclick=()=>{pl.t=k*D+.01;pl.playing=true;pbtn.textContent="❚❚"});
+ pbtn.textContent="❚❚";pl.raf=requestAnimationFrame(frame)}
+
+/* ---------- Ansichten ---------- */
+function progArea(aid){const ls=L.filter(l=>l.a===aid),s=seen();return[ls.filter(l=>s[l.id]).length,ls.length]}
+function viewHome(){const s=seen(),done=L.filter(l=>s[l.id]).length,best=store.get("best",null);
+ let h=`<section class="hero"><div class="kicker mono">LERN-APP · ${L.length} LEKTIONEN</div><h1 class="mono">Elektroauto verstehen</h1>
+ <p>Akku, E-Motor, Laden, Reichweite, Kosten und Zukunft – Schritt für Schritt erklärt mit kleinen Videos.</p>
+ <div class="prog"><i style="width:${done/L.length*100}%"></i></div><p style="margin-top:6px;font-size:12px">${done} von ${L.length} Lektionen gesehen</p></section><div class="bento">`;
+ AREAS.forEach((a,i)=>{const[d,n]=progArea(a.id);h+=`<button class="tile ${i===0?"big":""}" style="--ac:${col(a.c)}" onclick="go('#b-${a.id}')">
+  <div class="ico">${a.icon}</div><div class="tag mono">BEREICH ${i+1}</div><h3>${a.name}</h3><p>${a.desc}</p>
+  <div class="bar"><span class="t"><i style="width:${d/n*100}%"></i></span><span class="mono">${d}/${n}</span></div></button>`});
+ h+=`<button class="tile big" style="--ac:var(--cyan)" onclick="go('#quiz')"><div class="ico">🎯</div><div class="tag mono">QUIZ</div><h3>Teste dein Wissen</h3>
+ <p>10 zufällige Fragen aus ${Q.length} – mit Bilderfragen und Rechenaufgaben.</p><div class="bar"><span class="mono">Bestwert: ${best==null?"–":best+" / 10"}</span></div></button></div>
+ <div class="note"><b>Hinweis:</b> Zahlen zu Förderung, Steuer und Preisen sind Beispiele bzw. Stand November 2026 – vor einer Kaufentscheidung immer aktuell prüfen.</div>`;
+ return h}
+function viewArea(aid){const a=area(aid);if(!a)return viewHome();const ls=L.filter(l=>l.a===aid),s=seen();
+ let h=`<button class="back" onclick="go('#start')">← Startseite</button><div class="ahead" style="--ac:${col(a.c)}"><div class="ico">${a.icon}</div><h2>${a.name}</h2><p>${a.desc}</p></div><div class="list">`;
+ ls.forEach((l,i)=>{h+=`<button class="lcard ${s[l.id]?"seen":""}" style="--ac:${col(a.c)}" onclick="go('#l-${l.id}')"><div><div class="n mono">LEKTION ${i+1}</div><h4>${l.title}</h4><p>${l.sub}</p></div><span class="chk">${s[l.id]?"✓":"▶"}</span></button>`});
+ return h+"</div>"}
+function viewLesson(id){const l=L.find(x=>x.id===id);if(!l)return viewHome();const a=area(l.a);markSeen(id);const ls=L.filter(x=>x.a===l.a),i=ls.indexOf(l);
+ const gi=L.indexOf(l),prev=L[gi-1],next=L[gi+1];
+ return `<div style="--ac:${col(a.c)}"><button class="back" onclick="go('#b-${a.id}')">← ${a.name}</button>
+ <div class="lh"><div class="n mono">${a.icon} LEKTION ${i+1} / ${ls.length}</div><h2>${l.title}</h2></div>
+ <div class="player"><div class="stage"><svg id="svg" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg"></svg></div>
+ <div class="ctrl"><div class="row"><button class="pbtn main" id="pp" aria-label="Abspielen/Pause">❚❚</button><input type="range" id="rng" min="0" max="1000" value="0" aria-label="Spulen"><button class="pbtn" id="rs" aria-label="Neustart">↺</button></div>
+ <div class="row" style="margin-top:8px;justify-content:space-between"><div class="speeds"><button class="pbtn" data-s="0.5">½×</button><button class="pbtn" data-s="1">1×</button><button class="pbtn" data-s="2">2×</button></div><span class="mono" style="font-size:11px;color:var(--mut)">Schritte</span></div>
+ <div class="steps">${l.steps.map((_,k)=>`<button>${k+1}</button>`).join("")}</div></div></div>
+ <div class="stxt"><div class="k mono" id="sk">SCHRITT 1 / ${l.steps.length}</div><p id="st">${l.steps[0]}</p></div>
+ <div class="info"><div class="ibox" style="--c:var(--blue)"><b class="mono">WAS IST DAS?</b><p>${l.info.was}</p></div>
+ <div class="ibox" style="--c:var(--green)"><b class="mono">SO ERKENNST DU ES</b><p>${l.info.so}</p></div>
+ <div class="ibox" style="--c:var(--gold)"><b class="mono">WAS BEDEUTET ES?</b><p>${l.info.bed}</p></div>
+ <div class="ibox" style="--c:var(--red)"><b class="mono">TIPP</b><p>${l.info.tipp}</p></div></div>
+ <div class="nav2"><button ${prev?"":"disabled"} onclick="go('#l-${prev?prev.id:""}')"><small>← Zurück</small>${prev?prev.title:"–"}</button>
+ <button class="r" ${next?"":"disabled"} onclick="go('#l-${next?next.id:""}')"><small>Weiter →</small>${next?next.title:"–"}</button></div></div>`}
+
+/* ---------- Quiz ---------- */
+let quiz=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newQuiz(){quiz={qs:shuffle(Q).slice(0,10).map(q=>({...q,opts:shuffle(q.a.map((t,i)=>({t,ok:i===0})))})),i:0,pts:0,wrong:[],answered:false}}
+function viewQuiz(){if(!quiz)newQuiz();const z=quiz;
+ if(z.i>=z.qs.length){const best=Math.max(store.get("best",0)||0,z.pts);store.set("best",best);
+  const rep=[...new Set(z.wrong)].map(id=>L.find(l=>l.id===id));
+  return `<div style="--ac:var(--cyan)"><button class="back" onclick="go('#start')">← Startseite</button><div class="qcard" style="text-align:center">
+  <div class="kicker mono">ERGEBNIS</div><div class="score mono">${z.pts} / 10</div><p style="color:var(--mut);margin:0">Bestwert: ${best} / 10</p>
+  ${rep.length?`<p style="margin:16px 0 0;text-align:left;font-weight:700">Diese Lektionen solltest du wiederholen:</p><ul class="rep">${rep.map(l=>`<li><button onclick="go('#l-${l.id}')">${area(l.a).icon} ${l.title}</button></li>`).join("")}</ul>`:`<p style="margin-top:14px">Alles richtig – stark! 🏆</p>`}
+  <div class="qbtns"><button class="main" onclick="newQuiz();route()">Neues Quiz</button><button onclick="go('#start')">Zur Startseite</button></div></div></div>`}
+ const q=z.qs[z.i];const img=q.img?L.find(l=>l.id===q.img):null;
+ return `<div style="--ac:var(--cyan)"><button class="back" onclick="go('#start')">← Startseite</button><div class="qcard">
+ <div class="qtop mono"><span>FRAGE ${z.i+1} / 10</span><span>Punkte: ${z.pts}</span></div><div class="prog" style="margin:0 0 10px"><i style="width:${z.i*10}%"></i></div>
+ ${img?`<div class="qimg">${svgWrap(renderScene(img.els.filter(e=>e.e==null),99))}</div>`:""}
+ <h3>${q.q}</h3><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.t}</button>`).join("")}</div><div id="fb"></div></div></div>`}
+function bindQuiz(){const z=quiz;if(!z||z.i>=z.qs.length)return;const q=z.qs[z.i];
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(z.answered)return;z.answered=true;const o=q.opts[+b.dataset.k];
+  if(o.ok)z.pts++;else z.wrong.push(q.l);
+  document.querySelectorAll(".opt").forEach((x,k)=>{if(q.opts[k].ok)x.classList.add("ok");else if(x===b)x.classList.add("no")});
+  const l=L.find(x=>x.id===q.l);
+  $("#fb").innerHTML=`<div class="fb"><b class="${o.ok?"ok":"no"}">${o.ok?"✓ Richtig!":"✗ Leider falsch."}</b> ${q.ex}</div>
+  <div class="qbtns"><button onclick="go('#l-${l.id}')">📖 Zur Lektion</button><button class="main" id="nx">${z.i<9?"Nächste Frage →":"Ergebnis anzeigen"}</button></div>`;
+  $("#nx").onclick=()=>{z.i++;z.answered=false;route();window.scrollTo(0,0)}})}
+
+/* ---------- Seitenleiste (PC) ---------- */
+function renderSide(cur){const s=seen(),qv=(store._q||"").toLowerCase();
+ let h=`<div class="brand" onclick="go('#start')"><div class="logo">⚡</div><div><b class="mono">ELEKTROAUTO-SCHULE</b><small>${L.filter(l=>s[l.id]).length}/${L.length} gesehen</small></div></div>
+ <input id="sq" placeholder="🔍 Lektion suchen …" value="${esc(store._q||"")}">`;
+ AREAS.forEach(a=>{const ls=L.filter(l=>l.a===a.id&&(!qv||(l.title+" "+l.sub+" "+l.steps.join(" ")).toLowerCase().includes(qv)));if(!ls.length)return;
+  h+=`<div class="sg mono" style="color:${col(a.c)}">${a.icon} ${a.name.toUpperCase()}</div>`;
+  ls.forEach(l=>h+=`<button class="si ${cur===l.id?"on":""}" onclick="go('#l-${l.id}')">${l.title}<span class="d">${s[l.id]?"✓":""}</span></button>`)});
+ h+=`<div class="sg mono" style="color:var(--cyan)">🎯 QUIZ</div><button class="si ${cur==="quiz"?"on":""}" onclick="go('#quiz')">10 Fragen starten</button>`;
+ $("#side").innerHTML=h;const inp=$("#sq");inp.oninput=()=>{store._q=inp.value;const pos=inp.selectionStart;renderSide(cur);const n=$("#sq");n.focus();n.setSelectionRange(pos,pos)}}
+
+/* ---------- Routing ---------- */
+function route(){stopPlayer();const h=location.hash||"#start";const m=h.slice(1);let cur="";
+ const v=$("#view");
+ if(m.startsWith("b-")){v.innerHTML=viewArea(m.slice(2))}
+ else if(m.startsWith("l-")){const id=m.slice(2);v.innerHTML=viewLesson(id);cur=id;const l=L.find(x=>x.id===id);if(l)startPlayer(l)}
+ else if(m==="quiz"){v.innerHTML=viewQuiz();bindQuiz();cur="quiz"}
+ else v.innerHTML=viewHome();
+ renderSide(cur);if(route._last!==h)window.scrollTo(0,0);route._last=h}
+window.addEventListener("hashchange",()=>{if(location.hash==="#quiz"&&quiz&&quiz.i>=quiz.qs.length)newQuiz();route()});
+route();
+if("serviceWorker"in navigator&&location.protocol==="https:"&&!/claude|anthropic|usercontent/.test(location.host)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
