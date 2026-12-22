@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayazit Elektroauto-Schule</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Bayazit Elektroauto-Schule">
+<meta property="og:description" content="Lern-App zum Elektroauto: Akku, E-Motor, Laden, Reichweite, Kosten und Zukunft – mit kleinen Erklärvideos und Quiz.">
+<meta property="og:url" content="https://eauto.kompassapps.de/">
+<meta property="og:image" content="https://eauto.kompassapps.de/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070b12">
 <meta name="description" content="Lern-App zum Elektroauto: Akku, E-Motor, Laden, Reichweite, Kosten und Zukunft – mit kleinen Erklärvideos und Quiz.">
 <link rel="manifest" href="manifest.json">
@@ -971,5 +980,7 @@ window.addEventListener("hashchange",()=>{if(location.hash==="#quiz"&&quiz&&quiz
 route();
 if("serviceWorker"in navigator&&location.protocol==="https:"&&!/claude|anthropic|usercontent/.test(location.host)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
+<script src="kompass-start.js"></script>
+<script src="kompass-farben.js"></script>
 </body>
 </html>
